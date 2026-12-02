@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Victoria Valle AI Visibility Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>/* Layout: stacked report pages (navy cover, paper pages, navy feature pages), LO series brand kit */
+:root{
+  --navy:#1B2A4A; --navy-mid:#243660; --gold:#C9A84C; --gold-light:#E8C96A; --gold-pale:#F5EDD6;
+  --white:#FFFFFF; --off-white:#F7F8FA; --paper:#FFFFFF; --light-gray:#E8ECF2; --mid-gray:#6B7A90; --dark-gray:#2D3748;
+  --strong:#2E7D5B; --strong-bg:#DDF3E8; --build:#9A7A1F; --build-bg:#F5EDD6; --opp:#A5561A; --opp-bg:#FBEBDD;
+  --display:'Montserrat', 'Helvetica Neue', Arial, sans-serif; --body:'Open Sans', 'Segoe UI', Arial, sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+body{background:var(--off-white);color:var(--dark-gray);font-family:var(--body);line-height:1.55;margin:0}
+.report{padding:24px 16px;display:flex;flex-direction:column;gap:24px;align-items:center}
+p{margin:0}
+b,strong{color:var(--navy);font-weight:700}
+
+/* ---- page shell ---- */
+.page,.cover,.back{width:100%;max-width:880px;border-radius:14px;box-shadow:0 1px 3px rgba(27,42,74,.08),0 8px 28px rgba(27,42,74,.06);position:relative;overflow:hidden}
+.page{background:var(--paper);padding:34px 44px 30px;display:flex;flex-direction:column;gap:18px}
+.page-head,.page-foot{display:flex;justify-content:space-between;font-family:var(--display);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mid-gray)}
+.page-head span:last-child{color:var(--gold);font-size:12px}
+.page-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--light-gray);font-weight:600;letter-spacing:1.5px}
+.eyebrow{font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.page-title{font-family:var(--display);font-size:clamp(24px,4vw,33px);font-weight:900;color:var(--navy);line-height:1.12;margin:-10px 0 0;text-wrap:balance}
+.divider{height:3px;width:100%;background:linear-gradient(90deg,var(--gold),transparent);border-radius:2px;margin-top:-6px}
+.lede{font-size:15.5px;max-width:68ch;color:var(--dark-gray)}
+.lede.center{text-align:center;margin:0 auto}
+.note{font-size:13px;color:var(--mid-gray);margin-top:10px}
+.tiny{font-size:11px;color:var(--mid-gray)}
+.mini-h{font-family:var(--display);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--navy);margin-bottom:10px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.two-col>*{min-width:0}
+.two-col.wide-left{grid-template-columns:1.25fr 1fr}
+.stack{display:flex;flex-direction:column;gap:14px}
+
+/* dark pages */
+.page.dark{background:var(--navy);color:rgba(255,255,255,.8)}
+.page.dark .page-title{color:var(--white)}
+.page.dark .page-head,.page.dark .page-foot{color:rgba(255,255,255,.45);border-color:rgba(255,255,255,.1)}
+.page.dark b,.page.dark strong{color:var(--white)}
+
+/* chips */
+.chip{display:inline-block;font-family:var(--display);font-size:10.5px;font-weight:700;letter-spacing:.3px;border-radius:20px;padding:3px 10px;white-space:nowrap;align-self:flex-start}
+.chip-strong{background:var(--strong-bg);color:var(--strong)}
+.chip-build{background:var(--build-bg);color:var(--build)}
+.chip-opp{background:var(--opp-bg);color:var(--opp)}
+
+/* rings */
+.ring{display:block;max-width:100%;height:auto}
+.arc-strong{stroke:var(--strong)} .arc-build{stroke:var(--gold)} .arc-opp{stroke:#D08A4E}
+.page.dark .arc-opp{stroke:#E0A26A}
+.band-label{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--navy);margin-top:8px}
+
+/* callouts / scripts */
+.callout{background:var(--gold-pale);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:14px 18px;font-size:13.5px;line-height:1.6}
+.page.dark .callout{background:rgba(201,168,76,.12);color:rgba(255,255,255,.85)}
+.script{background:var(--navy);border-radius:10px;padding:16px 18px;color:rgba(255,255,255,.88)}
+.script-k{font-family:var(--display);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.script-t{font-size:13px;line-height:1.6;font-style:italic}
+.list-card,.mini-card{background:var(--off-white);border-radius:12px;padding:18px 20px;border-top:3px solid var(--navy)}
+.list-card.gold{border-top-color:var(--gold)}
+.list-k{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--navy);margin-bottom:10px}
+ul.ticks,ul.arrows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+ul.ticks li,ul.arrows li{padding-left:22px;position:relative;font-size:13.5px;line-height:1.55}
+ul.ticks li::before{content:"✓";position:absolute;left:0;color:var(--strong);font-weight:700}
+ul.arrows li::before{content:"→";position:absolute;left:0;color:var(--gold);font-weight:700}
+
+/* cover */
+.cover{background:var(--navy);color:var(--white);text-align:center;padding:64px 40px 80px;display:flex;flex-direction:column;align-items:center}
+.cover::before{content:"";position:absolute;top:-80px;right:-80px;width:380px;height:380px;border-radius:50%;background:rgba(201,168,76,.08)}
+.cover::after{content:"";position:absolute;bottom:-100px;left:-60px;width:300px;height:300px;border-radius:50%;background:rgba(201,168,76,.06)}
+.cover>*{position:relative;z-index:1}
+.cover-eyebrow{font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.cover-prep{font-family:var(--display);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:6px}
+.cover-name{font-family:var(--display);font-size:clamp(50px,9vw,86px);font-weight:900;line-height:1;letter-spacing:-1px;margin:0 0 12px}
+.cover-name span{color:var(--gold)}
+.cover-title{font-family:var(--display);font-size:14px;font-weight:600;color:rgba(255,255,255,.65);letter-spacing:.5px;margin-bottom:32px;max-width:560px}
+.cover-divider{width:60px;height:3px;background:var(--gold);margin:0 auto 32px}
+.cover-headline{font-family:var(--display);font-size:clamp(22px,3.6vw,30px);font-weight:800;line-height:1.25;max-width:640px;margin:0 0 16px;text-wrap:balance}
+.cover-sub{font-size:15px;color:rgba(255,255,255,.62);max-width:520px;margin-bottom:40px}
+.cover-score-pill{background:rgba(201,168,76,.15);border:2px solid var(--gold);border-radius:50px;padding:12px 34px;display:inline-flex;align-items:center;gap:16px;margin-bottom:40px}
+.cover-score-number{font-family:var(--display);font-size:42px;font-weight:900;color:var(--gold);line-height:1}
+.cover-score-label{text-align:left}
+.cover-score-label .band{display:block;font-family:var(--display);font-size:17px;font-weight:800}
+.cover-score-label .out-of{display:block;font-size:12px;color:rgba(255,255,255,.5)}
+.cover-branding{font-family:var(--display);font-size:12px;font-weight:700;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.cover-footer{position:absolute;bottom:26px;left:0;right:0;display:flex;justify-content:space-between;gap:12px;padding:0 36px;font-family:var(--display);font-size:10.5px;letter-spacing:1px;color:rgba(255,255,255,.35)}
+
+/* p2 */
+.exec-top{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.exec-top>*{min-width:0}
+.exec-score{text-align:center}
+.exec-para{font-size:15px;line-height:1.7}
+
+/* p3 */
+.prompt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.prompt{display:flex;gap:10px;align-items:center;background:var(--off-white);border:1px solid var(--light-gray);border-radius:26px;padding:10px 14px;font-size:13px;font-weight:600;color:var(--navy);min-width:0}
+.prompt-ic{flex:none;width:22px;height:22px;border-radius:50%;background:var(--navy);color:var(--gold);font-family:var(--display);font-weight:900;font-size:12px;display:grid;place-items:center}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{background:var(--navy);border-radius:12px;padding:18px;color:rgba(255,255,255,.7)}
+.step-n{font-family:var(--display);font-weight:900;font-size:30px;color:rgba(201,168,76,.45);line-height:1}
+.step-t{font-family:var(--display);font-weight:800;color:var(--white);font-size:15px;margin:8px 0 4px}
+.step-d{font-size:12.5px}
+
+/* p4 */
+.score-hero{display:flex;gap:32px;align-items:center;flex-wrap:wrap}
+.big-score{text-align:center}
+.big-band{display:block;font-family:var(--display);font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--white);margin-top:8px}
+.big-sub{display:block;font-size:11px;color:rgba(255,255,255,.45)}
+.score-read{flex:1;min-width:240px;display:flex;flex-direction:column;gap:14px}
+.split{display:flex;gap:28px}
+.split-n{font-family:var(--display);font-weight:900;font-size:46px;color:#7FD3A8;line-height:1}
+.split-n.gold{color:var(--gold-light)}
+.split-l{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:4px}
+.score-p{font-size:14.5px;color:rgba(255,255,255,.78)}
+.gauges{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.gauge{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.g-name{font-family:var(--display);font-weight:800;font-size:11.5px;color:var(--white);margin-top:6px;line-height:1.25}
+.g-w{font-size:10px;color:var(--gold);letter-spacing:1px;text-transform:uppercase}
+.g-d{font-size:10.5px;color:rgba(255,255,255,.55);line-height:1.35}
+.key{display:flex;gap:22px;flex-wrap:wrap;font-size:12.5px;color:rgba(255,255,255,.7)}
+.key span{display:inline-flex;gap:7px;align-items:center}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.d-strong{background:var(--strong)} .d-build{background:var(--gold)} .d-opp{background:#E0A26A}
+.bench{font-size:13.5px;background:rgba(255,255,255,.06);border-radius:10px;padding:14px 18px;color:rgba(255,255,255,.8)}
+
+/* p5 pyramid */
+.pyramid{display:flex;flex-direction:column;gap:8px}
+.pyr-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center}
+.pyr-block{height:58px;display:grid;place-items:center;color:var(--white);font-family:var(--display);font-weight:800;font-size:14px;letter-spacing:.5px;margin:0 auto}
+.pb0{width:44%;background:var(--gold);color:var(--navy);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.pb1{width:58%;background:#3B4F78;clip-path:polygon(11% 0,89% 0,100% 100%,0 100%)}
+.pb2{width:72%;background:var(--navy-mid);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+.pb3{width:86%;background:#1F3157;clip-path:polygon(6% 0,94% 0,100% 100%,0 100%)}
+.pb4{width:100%;background:var(--navy);clip-path:polygon(5% 0,95% 0,100% 100%,0 100%)}
+.pb0 span,.pb1 span,.pb2 span,.pb3 span,.pb4 span{padding:0 18%;text-align:center;line-height:1.15}
+.pyr-note{display:flex;flex-direction:column;gap:5px}
+.pn-d{font-size:13px}
+
+/* p6 channels */
+.ch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ch{border:1px solid var(--light-gray);border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.ch-n{font-family:var(--display);font-weight:800;font-size:12.5px;color:var(--navy)}
+.ch-s{font-size:11px;color:var(--mid-gray);margin-bottom:5px;overflow-wrap:anywhere}
+.ch .chip{white-space:normal}
+
+/* p7 reviews */
+.plat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.plat{background:var(--off-white);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.plat-n{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mid-gray)}
+.plat-c{font-family:var(--display);font-weight:900;font-size:24px;color:var(--navy);line-height:1.1}
+.plat-d{font-size:12px;margin-bottom:5px}
+.meter{margin-bottom:11px}
+.meter-top{display:flex;justify-content:space-between;gap:10px;font-family:var(--display);font-weight:700;font-size:12.5px;color:var(--navy);margin-bottom:5px}
+.meter-v{font-family:var(--body);font-weight:500;color:var(--mid-gray);font-size:12px;text-align:right}
+.bar{height:9px;background:var(--light-gray);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px}
+.fill-strong{background:var(--strong)} .fill-build{background:var(--gold)} .fill-opp{background:#D08A4E}
+
+/* p8 */
+.q-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.q{border-top:3px solid var(--navy);background:var(--off-white);border-radius:0 0 10px 10px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.q-q{font-family:var(--display);font-weight:800;color:var(--navy);font-size:14px}
+.q-a{font-size:12.5px}
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{background:var(--navy);color:rgba(255,255,255,.7);font-family:var(--display);font-size:10px;letter-spacing:1.8px;text-transform:uppercase;text-align:left;padding:9px 12px}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--light-gray);vertical-align:middle}
+.tbl td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+.tbl.sim td:first-child{white-space:normal;font-weight:600}
+.tbl .grp td{background:var(--gold-pale);font-family:var(--display);font-size:10.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy);padding:6px 12px}
+.tbl.sim td:last-child{color:var(--mid-gray);font-size:12px}
+.sim-foot{display:flex;flex-direction:column;gap:3px;font-size:13px}
+
+/* p9 */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:var(--navy);border-radius:12px;padding:16px;text-align:center}
+.stat-n{font-family:var(--display);font-weight:900;font-size:36px;color:var(--gold);line-height:1}
+.stat-l{font-size:11.5px;color:rgba(255,255,255,.7);margin-top:4px;text-transform:uppercase;letter-spacing:1px}
+.la-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.la-grid.ten{grid-template-columns:repeat(5,1fr)}
+.la{display:flex;flex-direction:column;gap:6px;border:1px solid var(--light-gray);border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:600;color:var(--navy);min-width:0}
+
+/* p12 */
+.starter{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.st{background:var(--navy);border-radius:12px;padding:16px;color:rgba(255,255,255,.72);position:relative;overflow:hidden}
+.st::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold)}
+.st-n{font-family:var(--display);font-weight:900;font-size:28px;color:rgba(201,168,76,.4);line-height:1}
+.st-t{font-family:var(--display);font-weight:800;color:var(--white);font-size:14.5px;margin:6px 0 5px;line-height:1.3}
+.st-d{font-size:12.5px}
+.cal-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--light-gray);border-radius:12px;overflow:hidden}
+.cal{padding:12px 14px;border-right:1px solid var(--light-gray);min-width:0}
+.cal:last-child{border-right:0}
+.cal-d{font-family:var(--display);font-weight:800;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
+.cal-t{font-family:var(--display);font-weight:800;color:var(--navy);font-size:13px;margin:4px 0 2px}
+.cal-p{font-size:11.5px;color:var(--mid-gray)}
+
+/* p13 */
+.gbp-top{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.gbp-top>*{min-width:0}
+.gbp-badge{background:var(--navy);border-radius:14px;padding:16px 24px;text-align:center}
+.gbp-r{font-family:var(--display);font-weight:900;font-size:40px;color:var(--white);line-height:1}
+.gbp-s{color:var(--gold);letter-spacing:3px;font-size:16px}
+.gbp-c{font-size:11px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px}
+.gb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gb{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--light-gray);border-radius:10px;padding:11px 12px;min-width:0}
+.gb-n{font-family:var(--display);font-weight:800;font-size:12.5px;color:var(--navy)}
+.gb-d{font-size:11.5px;color:var(--mid-gray)}
+
+/* p15 */
+.fp-top{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.fp-top>*{min-width:0}
+.fp-score{text-align:center}
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.fl{flex:1;min-width:110px;background:var(--navy);color:var(--white);font-family:var(--display);font-weight:800;font-size:12px;text-align:center;padding:12px 18px;clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%,12% 50%);display:grid;place-items:center;line-height:1.2}
+.fl:first-child{clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%)}
+.fl:nth-child(even){background:var(--navy-mid)}
+.fl:last-child{background:var(--gold);color:var(--navy)}
+.pl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pl{background:var(--off-white);border-radius:10px;padding:11px 13px;min-width:0}
+.pl-k{font-family:var(--display);font-weight:800;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
+.pl-v{font-size:12px;margin-top:3px}
+
+/* p16 */
+.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.move{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:20px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;min-width:0}
+.move::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold)}
+.move-rank{font-family:var(--display);font-weight:900;font-size:40px;color:rgba(201,168,76,.35);line-height:1}
+.move-title{font-family:var(--display);font-weight:800;font-size:16px;color:var(--white);line-height:1.25}
+.move-body{font-size:13px;color:rgba(255,255,255,.75)}
+.move-why{font-size:12.5px;color:rgba(255,255,255,.65)}
+.move-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+.mm-wide{grid-column:1/-1}
+.mm-k{font-family:var(--display);font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
+.mm-v{font-size:12.5px;color:var(--white);font-weight:600}
+
+/* p17 */
+.timeline{display:flex;align-items:center;padding:0 16%}
+.tl-dot{width:16px;height:16px;border-radius:50%;background:var(--gold);flex:none;box-shadow:0 0 0 4px var(--gold-pale)}
+.tl-line{flex:1;height:3px;background:var(--gold-pale)}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-6px}
+.phase{background:var(--navy);border-radius:12px;padding:20px;min-width:0}
+.phase-l{font-family:var(--display);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.phase-t{font-family:var(--display);font-weight:800;color:var(--white);font-size:16px;margin:4px 0 10px}
+.phase-i{list-style:none;margin:0;padding:0}
+.phase-i li{font-size:12.5px;color:rgba(255,255,255,.75);padding:6px 0 6px 16px;border-bottom:1px solid rgba(255,255,255,.08);position:relative;line-height:1.45}
+.phase-i li:last-child{border-bottom:0}
+.phase-i li::before{content:"›";position:absolute;left:0;color:var(--gold);font-weight:700}
+
+/* p18 */
+.roadmap{display:flex;flex-direction:column;align-items:center;gap:0}
+.rm{display:flex;align-items:center;gap:14px;background:var(--off-white);border:1px solid var(--light-gray);border-radius:12px;padding:10px 18px;width:min(100%,460px);position:relative}
+.rm + .rm{margin-top:22px}
+.rm + .rm::before{content:"";position:absolute;top:-22px;left:50%;width:2px;height:22px;background:var(--gold)}
+.rm-n{width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);font-family:var(--display);font-weight:900;font-size:13px;display:grid;place-items:center;flex:none}
+.rm-t{font-family:var(--display);font-weight:800;color:var(--navy);font-size:14.5px}
+.rm.here{background:var(--navy);border-color:var(--navy)}
+.rm.here .rm-t{color:var(--white)}
+.rm.here .rm-n{background:var(--gold);color:var(--navy)}
+.rm-you{margin-left:auto;font-family:var(--display);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
+.rm:last-child{background:var(--gold);border-color:var(--gold)}
+.rm:last-child .rm-n{background:var(--navy)}
+
+/* p19 */
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res{display:flex;flex-direction:column;gap:5px;text-decoration:none;background:var(--navy);border-radius:12px;padding:18px;color:rgba(255,255,255,.72);border-top:3px solid var(--gold);min-width:0}
+.res:hover,.res:focus-visible{background:var(--navy-mid);outline:2px solid var(--gold);outline-offset:2px}
+.res-t{font-family:var(--display);font-weight:800;color:var(--white);font-size:15px}
+.res-d{font-size:12.5px}
+.res-go{font-family:var(--display);font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-top:4px}
+.gloss{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gloss>div{border-top:2px solid var(--light-gray);padding-top:8px;min-width:0}
+.gl-t{font-family:var(--display);font-weight:800;color:var(--navy);font-size:12.5px}
+.gl-d{font-size:11.5px;color:var(--mid-gray)}
+
+/* back */
+.back{background:var(--navy);text-align:center;padding:64px 40px;color:rgba(255,255,255,.65)}
+.back h2{font-family:var(--display);font-weight:900;font-size:clamp(30px,5vw,48px);line-height:1.1;color:var(--white);margin:0 0 18px;text-wrap:balance}
+.back h2 span{color:var(--gold)}
+.back>p{max-width:540px;margin:0 auto 28px;font-size:15px}
+.back .cover-divider{margin:0 auto 20px}
+.back-l{font-size:12px;color:rgba(255,255,255,.4);margin-top:10px}
+.back-c{font-size:12px;color:rgba(255,255,255,.4);margin-top:4px}
+
+/* responsive */
+@media (max-width:760px){
+  .page{padding:26px 20px 22px}
+  .two-col,.two-col.wide-left,.exec-top,.gbp-top,.fp-top{grid-template-columns:1fr}
+  .exec-score,.fp-score{justify-self:center}
+  .prompt-grid,.steps3,.q-grid,.starter,.moves,.phases,.pl-grid,.gb-grid{grid-template-columns:1fr}
+  .gauges{grid-template-columns:repeat(3,1fr)}
+  .plat-grid,.stat-row,.res-grid,.gloss{grid-template-columns:repeat(2,1fr)}
+  .la-grid,.la-grid.ten{grid-template-columns:repeat(2,1fr)}
+  .cal-row{grid-template-columns:1fr 1fr}
+  .cal:nth-child(2){border-right:0} .cal{border-bottom:1px solid var(--light-gray)}
+  .pyr-row{grid-template-columns:1fr;gap:6px}
+  .pb0,.pb1,.pb2,.pb3,.pb4{width:100%}
+  .cover{padding:48px 22px 90px}
+  .cover-footer{flex-direction:column;align-items:center;gap:4px}
+  .timeline{display:none}
+  .fl{flex-basis:100%;clip-path:none!important;border-radius:8px;margin-bottom:6px}
+  .flow{flex-direction:column}
+  .rm-you{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* print / PDF: one report page per sheet */
+@page{size:11in 8.5in;margin:0}
+@media print{
+  body{background:var(--white)}
+  .report{padding:0;gap:0}
+  .page,.cover,.back{max-width:none;width:11in;height:8.5in;border-radius:0;box-shadow:none;break-after:page;page-break-after:always}
+  .cover,.back{justify-content:center}
+  .page{padding:.42in .6in .34in}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.page>*{flex-shrink:0}
+@media print{
+  .tbl.sim td{padding:5px 12px}
+  .tbl .grp td{padding:4px 12px}
+  .page{gap:14px}
+  .cover{padding:40px 40px 64px}
+  .cover-name{font-size:76px}
+  .cover-title{margin-bottom:22px}
+  .cover-divider{margin-bottom:22px}
+  .cover-sub{margin-bottom:26px}
+  .cover-score-pill{margin-bottom:26px}
+  .fp-top .ring{width:112px;height:112px}
+  .fp-bars .meter{margin-bottom:7px}
+  .pl{padding:8px 12px}
+  .gauges .ring{width:92px;height:92px}
+}
+@media print{
+  .tbl td{padding:6px 12px}
+  .tbl.sim td{padding:4px 12px;font-size:12px}
+  .sim-foot{font-size:12px}
+  .q{padding:11px 14px}
+  .fp-top{gap:20px}
+}
+@media print{ #p10,#p15{gap:9px} #p10 .tbl th{padding:7px 12px} }
+@media print{
+  #p1 .cover-sub{margin-bottom:20px} #p1 .cover-score-pill{margin-bottom:20px} #p1 .cover-headline{margin-bottom:10px} #p1 .cover-eyebrow{margin-bottom:14px} #p1{padding-top:30px}
+  #p8{gap:10px} #p8 .tbl td{padding:4px 12px} #p8 .q{padding:9px 12px} #p8 .callout{padding:10px 14px;font-size:12.5px} #p8 .script{padding:12px 14px}
+  #p15{gap:9px} #p15 .pl{padding:6px 10px} #p15 .script{padding:12px 14px}
+}
+</style>
+</head><body><main class="report">
+<section class="cover" id="p1">
+<p class="cover-eyebrow">AI Visibility Index · Realtor Edition</p>
+<p class="cover-prep">Prepared for</p>
+<h1 class="cover-name">VICTORIA<br><span>VALLE</span></h1>
+<p class="cover-title">Team Leader · Luxion Home Team · The Danberry Co. · Maumee, Perrysburg and Northwest Ohio</p>
+<div class="cover-divider"></div>
+<h2 class="cover-headline">How Visible Is Your Business When Consumers Ask AI to Recommend a Realtor?</h2>
+<p class="cover-sub">A personalized look at how Google and AI tools see your business across Maumee, Perrysburg, Toledo and Lucas and Wood Counties, with practical next steps.</p>
+<div class="cover-score-pill">
+  <div class="cover-score-number">54</div>
+  <div class="cover-score-label"><span class="band">COMPETITIVE</span><span class="out-of">out of 100 · AI Visibility Score</span></div>
+</div>
+<p class="cover-branding">Presented by Brian Snyder</p>
+<div class="cover-footer"><span>Building Better Businesses. Building Better Lives.</span><span>Confidential · December 2026</span></div>
+</section>
+<section class="page" id="p2">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>02</span></header>
+<p class="eyebrow">Executive Summary</p>
+<h2 class="page-title">A National Reputation, Ready for Every Toledo Question</h2>
+<div class="divider"></div>
+
+<div class="exec-top">
+  <div class="exec-score"><svg class="ring" viewBox="0 0 150 150" width="150" height="150" role="img" aria-label="Overall 54 out of 100">
+<circle cx="75.0" cy="75.0" r="68.0" fill="none" stroke="var(--light-gray)" stroke-width="13"/>
+<circle cx="75.0" cy="75.0" r="68.0" fill="none" class="arc-build" stroke-width="13" stroke-linecap="round"
+ stroke-dasharray="230.7 427.3" transform="rotate(-90 75.0 75.0)"/>
+<text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" fill="var(--navy)" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="45">54</text>
+</svg><p class="band-label">Competitive</p><p class="tiny">Overall AI Visibility Score</p></div>
+  <p class="exec-para">Victoria Valle has been licensed since 1999, leads a team that sold 92 homes in the last 12 months, and carries more five-star reviews than almost any agent in Ohio: 760 on RateMyAgent, 427 on Zillow and 268 on Google. Ask AI for a luxury Realtor near Perrysburg or the best agent near Maumee and her name comes up. Ask the wider questions, like who's the best Realtor in Toledo or who can help with a relocation, and the answer still goes to national directories and larger brokerages. The next gains come from three places: making "Victoria Valle, Luxion Home Team, The Danberry Co." read the same way on every site, turning the Perrysburg guide into a full set of community pages, and putting the 2023 National Agent of the Year title where local media and relocating families will see it.</p>
+</div>
+<div class="two-col">
+  <div class="list-card"><p class="list-k">Three Strengths</p><ul class="ticks">
+    <li><b>Over 1,400 five-star reviews</b> across RateMyAgent, Zillow, Google and Homes.com, with new ones landing every month.</li>
+    <li><b>A clear luxury lane.</b> AI already names you for luxury questions around Perrysburg and Maumee.</li>
+    <li><b>A real home base.</b> luxionhomes.com, a 268-review Google profile and a Perrysburg guide updated December 1.</li>
+  </ul></div>
+  <div class="list-card gold"><p class="list-k">Three Opportunities</p><ul class="arrows">
+    <li><b>One name everywhere.</b> Your brokerage appears five different ways, and one directory shows the team under Garrett's name.</li>
+    <li><b>More community pages.</b> Maumee, Sylvania, Ottawa Hills and Waterville don't have a guide yet.</li>
+    <li><b>Own the relocation answer.</b> Your bio speaks to relocating executives, and AI sends those questions elsewhere today.</li>
+  </ul></div>
+</div>
+<footer class="page-foot"><span>Prepared for Victoria Valle · Maumee, Perrysburg &amp; Toledo, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p3">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>03</span></header>
+<p class="eyebrow">Why This Matters</p>
+<h2 class="page-title">The Search Happens Before the Phone Call</h2>
+<div class="divider"></div>
+
+<p class="lede">Buyers and sellers around Toledo now type questions like these into ChatGPT, Google and Gemini, and the answer often names two or three agents. The consumer never sees a page of search results.</p>
+<div class="prompt-grid"><div class="prompt"><span class="prompt-ic" aria-hidden="true">?</span><span>Best Realtor in Toledo, Ohio</span></div><div class="prompt"><span class="prompt-ic" aria-hidden="true">?</span><span>Best listing agent near me (43537)</span></div><div class="prompt"><span class="prompt-ic" aria-hidden="true">?</span><span>Best buyer's agent in Wood County</span></div><div class="prompt"><span class="prompt-ic" aria-hidden="true">?</span><span>Realtor for first-time homebuyers in Maumee</span></div><div class="prompt"><span class="prompt-ic" aria-hidden="true">?</span><span>Luxury Realtor in Perrysburg</span></div><div class="prompt"><span class="prompt-ic" aria-hidden="true">?</span><span>Realtor for a move to Toledo for a ProMedica job</span></div></div>
+<div class="steps3">
+  <div class="step"><span class="step-n">1</span><p class="step-t">AI reads the web</p><p class="step-d">Reviews, directories, local news, your website and your social profiles.</p></div>
+  <div class="step"><span class="step-n">2</span><p class="step-t">It looks for agreement</p><p class="step-d">The same name, the same brokerage and the same specialty said in many places.</p></div>
+  <div class="step"><span class="step-n">3</span><p class="step-t">It names who it understands</p><p class="step-d">Agents with a clear, repeated story get recommended. The rest get left out of the answer.</p></div>
+</div>
+<div class="callout"><strong>The big idea:</strong> AI can only recommend a professional it understands. Victoria's reviews already tell a strong story. The work now is making sure every site tells it with the same name, the same brokerage and the same towns, so all of that trust points at one person.</div>
+<footer class="page-foot"><span>Prepared for Victoria Valle · Maumee, Perrysburg &amp; Toledo, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page dark" id="p4">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>04</span></header>
+<p class="eyebrow">AI Visibility Score</p>
+<h2 class="page-title">Your Score. Your Starting Point.</h2>
+<div class="divider"></div>
+
+<div class="score-hero">
+  <div class="big-score"><svg class="ring" viewBox="0 0 170 170" width="170" height="170" role="img" aria-label="Overall 54 out of 100">
+<circle cx="85.0" cy="85.0" r="77.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14"/>
+<circle cx="85.0" cy="85.0" r="77.5" fill="none" class="arc-build" stroke-width="14" stroke-linecap="round"
+ stroke-dasharray="263.0 486.9" transform="rotate(-90 85.0 85.0)"/>
+<text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" fill="var(--white)" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="51">54</text>
+</svg><span class="big-band">Competitive</span><span class="big-sub">out of 100</span></div>
+  <div class="score-read">
+    <div class="split"><div><p class="split-n">88</p><p class="split-l">Searched by name</p></div><div><p class="split-n gold">44</p><p class="split-l">Found by strangers</p></div></div>
+    <p class="score-p">Searched by name, Victoria shows up across RateMyAgent, Zillow, Homes.com and HomeLight with a perfect rating. Strangers asking about luxury homes or Maumee find her too. The Toledo-wide, relocation and seller questions are where the next points are, and they move fastest once every profile carries one name and more local pages are live.</p>
+  </div>
+</div>
+<div class="gauges"><div class="gauge"><svg class="ring" viewBox="0 0 104 104" width="104" height="104" role="img" aria-label="Discovery Presence 44 out of 100">
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/>
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" class="arc-opp" stroke-width="10" stroke-linecap="round"
+ stroke-dasharray="128.6 292.2" transform="rotate(-90 52.0 52.0)"/>
+<text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" fill="var(--white)" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="31">44</text>
+</svg><p class="g-name">Discovery Presence</p><p class="g-w">Weight 30%</p><p class="g-d">Found when strangers ask</p></div><div class="gauge"><svg class="ring" viewBox="0 0 104 104" width="104" height="104" role="img" aria-label="Outside Authority 40 out of 100">
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/>
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" class="arc-opp" stroke-width="10" stroke-linecap="round"
+ stroke-dasharray="116.9 292.2" transform="rotate(-90 52.0 52.0)"/>
+<text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" fill="var(--white)" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="31">40</text>
+</svg><p class="g-name">Outside Authority</p><p class="g-w">Weight 20%</p><p class="g-d">Other sites vouching for you</p></div><div class="gauge"><svg class="ring" viewBox="0 0 104 104" width="104" height="104" role="img" aria-label="Reviews 85 out of 100">
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/>
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" class="arc-strong" stroke-width="10" stroke-linecap="round"
+ stroke-dasharray="248.3 292.2" transform="rotate(-90 52.0 52.0)"/>
+<text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" fill="var(--white)" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="31">85</text>
+</svg><p class="g-name">Reviews</p><p class="g-w">Weight 15%</p><p class="g-d">What clients say, and where</p></div><div class="gauge"><svg class="ring" viewBox="0 0 104 104" width="104" height="104" role="img" aria-label="Local Content 55 out of 100">
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/>
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" class="arc-build" stroke-width="10" stroke-linecap="round"
+ stroke-dasharray="160.7 292.2" transform="rotate(-90 52.0 52.0)"/>
+<text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" fill="var(--white)" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="31">55</text>
+</svg><p class="g-name">Local Content</p><p class="g-w">Weight 15%</p><p class="g-d">Pages about your towns</p></div><div class="gauge"><svg class="ring" viewBox="0 0 104 104" width="104" height="104" role="img" aria-label="Personal Brand 65 out of 100">
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/>
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" class="arc-build" stroke-width="10" stroke-linecap="round"
+ stroke-dasharray="189.9 292.2" transform="rotate(-90 52.0 52.0)"/>
+<text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" fill="var(--white)" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="31">65</text>
+</svg><p class="g-name">Personal Brand</p><p class="g-w">Weight 10%</p><p class="g-d">One name, one clear lane</p></div><div class="gauge"><svg class="ring" viewBox="0 0 104 104" width="104" height="104" role="img" aria-label="Technical Foundation 50 out of 100">
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/>
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" class="arc-build" stroke-width="10" stroke-linecap="round"
+ stroke-dasharray="146.1 292.2" transform="rotate(-90 52.0 52.0)"/>
+<text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" fill="var(--white)" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="31">50</text>
+</svg><p class="g-name">Technical Foundation</p><p class="g-w">Weight 10%</p><p class="g-d">Site, Google profile, matching info</p></div></div>
+<div class="key"><span><i class="dot d-strong"></i>Strong 70+</span><span><i class="dot d-build"></i>Building 45 to 69</span><span><i class="dot d-opp"></i>Opportunity under 45</span></div>
+<p class="bench"><b>Market context:</b> most agents in Lucas and Wood Counties score under 30 today because this is still new ground for the industry. Agents actively investing in AI visibility typically score 45 to 65, and the ones who keep building now have real room to lead.</p>
+<footer class="page-foot"><span>Prepared for Victoria Valle · Maumee, Perrysburg &amp; Toledo, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p5">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>05</span></header>
+<p class="eyebrow">The Framework</p>
+<h2 class="page-title">The AI Visibility Pyramid</h2>
+<div class="divider"></div>
+
+<p class="lede">Consumers experience your business from the top down, starting with reviews. AI builds its understanding from the bottom up. Each layer supports the one above it.</p>
+<div class="pyramid"><div class="pyr-row"><div class="pyr-block pb0"><span>Reviews</span></div><div class="pyr-note"><p class="pn-d">What clients say about you, and on how many sites.</p><span class="chip chip-strong">Over 1,400, all five stars</span></div></div><div class="pyr-row"><div class="pyr-block pb1"><span>Personal Brand</span></div><div class="pyr-note"><p class="pn-d">One name, one lane, said the same way everywhere.</p><span class="chip chip-build">Clear lane, mixed names</span></div></div><div class="pyr-row"><div class="pyr-block pb2"><span>Outside Authority</span></div><div class="pyr-note"><p class="pn-d">Other trusted sites mentioning you: press, chamber, builders.</p><span class="chip chip-opp">Award ready to share</span></div></div><div class="pyr-row"><div class="pyr-block pb3"><span>Local Content</span></div><div class="pyr-note"><p class="pn-d">Pages you publish about your towns and their schools.</p><span class="chip chip-build">Perrysburg guide live</span></div></div><div class="pyr-row"><div class="pyr-block pb4"><span>Technical Foundation</span></div><div class="pyr-note"><p class="pn-d">Your website, Google Business Profile and matching contact info.</p><span class="chip chip-build">Solid, a few fixes</span></div></div></div>
+<div class="callout"><strong>Where to start:</strong> your top layer is already one of the strongest in Ohio. The quickest gains sit in the middle and bottom layers, where a few hours of profile cleanup and a handful of local pages let AI connect all of those reviews to the questions people ask.</div>
+<footer class="page-foot"><span>Prepared for Victoria Valle · Maumee, Perrysburg &amp; Toledo, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p6">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>06</span></header>
+<p class="eyebrow">Online Presence Audit</p>
+<h2 class="page-title">Where AI Can Find You Today</h2>
+<div class="divider"></div>
+
+<div class="ch-grid"><div class="ch"><p class="ch-n">Agent website</p><p class="ch-s">luxionhomes.com</p><span class="chip chip-strong">Live · updated Dec 1</span></div><div class="ch"><p class="ch-n">Google Search</p><p class="ch-s">Name plus Maumee</p><span class="chip chip-strong">Five profiles on page one</span></div><div class="ch"><p class="ch-n">Google Maps</p><p class="ch-s">Briarfield Blvd pin</p><span class="chip chip-strong">Found · 268 reviews</span></div><div class="ch"><p class="ch-n">Google Business Profile</p><p class="ch-s">Victoria Valle, Luxion Home Team / Danberry Company</p><span class="chip chip-strong">Found · 5.0</span></div><div class="ch"><p class="ch-n">LinkedIn</p><p class="ch-s">/in/victoriarealty</p><span class="chip chip-build">Found · name not in URL</span></div><div class="ch"><p class="ch-n">Facebook</p><p class="ch-s">/luxionhometeam</p><span class="chip chip-build">Found · team name</span></div><div class="ch"><p class="ch-n">Instagram</p><p class="ch-s">@victorialuxionhomes</p><span class="chip chip-strong">Found</span></div><div class="ch"><p class="ch-n">YouTube</p><p class="ch-s">@luxionhomes</p><span class="chip chip-build">Found · team channel</span></div><div class="ch"><p class="ch-n">Brokerage website</p><p class="ch-s">The Danberry Co.</p><span class="chip chip-build">Check your roster page</span></div><div class="ch"><p class="ch-n">Homes.com</p><p class="ch-s">206 reviews · 465 sales</p><span class="chip chip-strong">Found</span></div><div class="ch"><p class="ch-n">Zillow</p><p class="ch-s">Luxion Home Team · 490 reviews</p><span class="chip chip-build">Found · team profile</span></div><div class="ch"><p class="ch-n">Realtor.com</p><p class="ch-s">Agent profile</p><span class="chip chip-opp">Not found in search</span></div><div class="ch"><p class="ch-n">RateMyAgent</p><p class="ch-s">760 reviews · 84 sales</p><span class="chip chip-strong">Found · award winner</span></div><div class="ch"><p class="ch-n">AgentPronto, HomeLight</p><p class="ch-s">Two Luxion listings</p><span class="chip chip-build">One under Garrett</span></div></div>
+<div class="two-col">
+ <div class="callout"><strong>What stands out:</strong> you're on nearly every platform AI reads, which most agents can't say. The one place your name gets lost is AgentPronto's Toledo list, where the Luxion Home Team ranks #4 but displays as "The Luxion Home Team (Garrett Luhring)." A short request to AgentPronto to show your name on the team listing would put "Victoria Valle" on a page AI already pulls for Toledo questions.</div>
+ <div class="script"><p class="script-k">Copy and paste · One-line identity for every profile</p><p class="script-t">Victoria Valle, REALTOR® and Team Leader of the Luxion Home Team at The Danberry Co., Realtors · 3555 Briarfield Blvd, Maumee, OH 43537 · 419-460-5587 · luxionhomes.com</p></div>
+</div>
+<footer class="page-foot"><span>Prepared for Victoria Valle · Maumee, Perrysburg &amp; Toledo, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p7">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>07</span></header>
+<p class="eyebrow">Review Analysis</p>
+<h2 class="page-title">One of the Deepest Review Records in Ohio</h2>
+<div class="divider"></div>
+
+<div class="plat-grid"><div class="plat"><p class="plat-n">Google</p><p class="plat-c">268 · 5.0★</p><p class="plat-d">Newest about 3 weeks ago</p><span class="chip chip-strong">Strong</span></div><div class="plat"><p class="plat-n">RateMyAgent</p><p class="plat-c">760 · 5.0★</p><p class="plat-d">2023 National Agent of the Year</p><span class="chip chip-strong">Strong</span></div><div class="plat"><p class="plat-n">Zillow</p><p class="plat-c">427 · 5.0★</p><p class="plat-d">Yours, inside a 490-review team profile</p><span class="chip chip-strong">Strong</span></div><div class="plat"><p class="plat-n">Homes.com</p><p class="plat-c">206</p><p class="plat-d">No star average shown</p><span class="chip chip-build">Building</span></div></div>
+<div class="two-col">
+ <div><p class="mini-h">How your reviews read to AI</p>
+ <div class="meter"><div class="meter-top"><span>Quantity</span><span class="meter-v">Over 1,400 across four platforms</span></div><div class="bar"><i class="fill-strong" style="width:98%"></i></div></div><div class="meter"><div class="meter-top"><span>Quality</span><span class="meter-v">Five stars, detailed and specific</span></div><div class="bar"><i class="fill-strong" style="width:96%"></i></div></div><div class="meter"><div class="meter-top"><span>Recency</span><span class="meter-v">New reviews in November 2026</span></div><div class="bar"><i class="fill-strong" style="width:92%"></i></div></div><div class="meter"><div class="meter-top"><span>Consistency</span><span class="meter-v">Strong everywhere except Facebook</span></div><div class="bar"><i class="fill-strong" style="width:70%"></i></div></div>
+ <p class="note">Recent reviews describe a Sylvania sale priced right from day one during a relocation, a listing with more showings in three days than in the prior seven months, and John Hilyard walking a family's son through his first purchase. Facebook recommendations didn't surface in the audit.</p></div>
+ <div class="stack"><div class="callout"><strong>The opportunity here:</strong> many recent reviews praise a teammate by name, which is great for the team. Asking each happy client to also mention the town and "Victoria Valle and the Luxion Home Team" gives AI a direct link between your name, the neighborhood and the result. Replying to every Google review, including the rare critical one, shows AI and readers an engaged owner.</div>
+ <div class="script"><p class="script-k">Copy and paste · Post-closing review request</p><p class="script-t">Congratulations again on your new home! If you have two minutes, a Google review would mean a lot to our team: [your Google review link]. It helps most when you mention the town or neighborhood and "Victoria Valle and the Luxion Home Team," so other families in Maumee and Perrysburg can find us. Thank you for trusting us with this.</p></div></div>
+</div>
+<footer class="page-foot"><span>Prepared for Victoria Valle · Maumee, Perrysburg &amp; Toledo, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p8">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>08</span></header>
+<p class="eyebrow">Brand Consistency</p>
+<h2 class="page-title">Does AI See One Victoria Valle?</h2>
+<div class="divider"></div>
+
+<div class="q-grid">
+ <div class="q"><p class="q-q">Who is she?</p><p class="q-a">A Maumee team leader licensed since 1999, named 2023 National Agent of the Year by RateMyAgent</p><span class="chip chip-strong">Clear</span></div>
+ <div class="q"><p class="q-q">Where does she serve?</p><p class="q-a">Maumee, Perrysburg, Sylvania, Toledo and 40+ more towns, depending on the site</p><span class="chip chip-build">Varies by site</span></div>
+ <div class="q"><p class="q-q">What is she known for?</p><p class="q-a">Luxury listings, with pricing that accounts for the school district behind each address</p><span class="chip chip-strong">Clear lane</span></div>
+</div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Element</th><th>What AI finds</th><th>Status</th></tr></thead><tbody><tr><td>Name</td><td>Victoria Valle on every profile, with a past name noted in one bio</td><td><span class="chip chip-strong">Consistent</span></td></tr><tr><td>Team name</td><td>Luxion Home Team · LUXION Home Team · Luxion Homes · Victoria's Luxury Home Team</td><td><span class="chip chip-build">Four versions</span></td></tr><tr><td>Brokerage name</td><td>The Danberry Co. · Danberry Realtors · Danberry Co. Realtors · Danberry Company and more</td><td><span class="chip chip-opp">Five versions</span></td></tr><tr><td>Phone numbers</td><td>419-460-5587 on Google, your site and RateMyAgent</td><td><span class="chip chip-strong">Consistent</span></td></tr><tr><td>Office location</td><td>3555 Briarfield Blvd, Maumee</td><td><span class="chip chip-strong">Consistent</span></td></tr><tr><td>License number</td><td>OH 0000440385 on RateMyAgent · OH 000044835 on AgentPronto</td><td><span class="chip chip-opp">One typo</span></td></tr><tr><td>Designations</td><td>Homes.com lists CLHMS and SHS · AgentPronto lists ABR, RENE and SRES</td><td><span class="chip chip-build">Align lists</span></td></tr><tr><td>Messaging</td><td>NW Ohio and SE Michigan luxury listing specialist</td><td><span class="chip chip-strong">Clear lane</span></td></tr></tbody></table></div>
+<div class="two-col">
+ <div class="callout"><strong>The quick fix:</strong> pick one brokerage name with your broker (for example "The Danberry Co., Realtors") and one team name ("Luxion Home Team"), then update each profile in one sitting. Correct the AgentPronto license number at the same time, since AI uses license records to confirm identity.</div>
+ <div class="script"><p class="script-k">Copy and paste · Short bio to use everywhere</p><p class="script-t">Victoria Valle leads the Luxion Home Team at The Danberry Co., Realtors in Maumee, Ohio. Licensed since 1999 and named RateMyAgent's 2023 National Agent of the Year, she specializes in luxury listings across Perrysburg, Maumee, Sylvania and Ottawa Hills, pricing every home against the school district and street it sits on.</p></div>
+</div>
+<footer class="page-foot"><span>Prepared for Victoria Valle · Maumee, Perrysburg &amp; Toledo, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p9">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>09</span></header>
+<p class="eyebrow">Local Authority</p>
+<h2 class="page-title">Two Strong Markets, Plenty of Open Questions</h2>
+<div class="divider"></div>
+
+<div class="stat-row">
+ <div class="stat"><p class="stat-n">$395K</p><p class="stat-l">Perrysburg median</p></div>
+ <div class="stat"><p class="stat-n">$245K</p><p class="stat-l">Maumee median</p></div>
+ <div class="stat"><p class="stat-n">+8.9%</p><p class="stat-l">Maumee vs. a year ago</p></div>
+ <div class="stat"><p class="stat-n">44</p><p class="stat-l">days on market, Perrysburg</p></div>
+</div>
+<p class="tiny">Median sale prices and days on market for August 2026, Redfin city data.</p>
+<p class="mini-h">Published local authority today</p>
+<div class="la-grid"><div class="la"><span class="chip chip-build">Perrysburg live</span><span>Neighborhood guides</span></div><div class="la"><span class="chip chip-build">Communities index</span><span>Community pages</span></div><div class="la"><span class="chip chip-opp">Open</span><span>Market updates</span></div><div class="la"><span class="chip chip-build">Team channel</span><span>Local videos</span></div><div class="la"><span class="chip chip-opp">Open</span><span>School district content</span></div><div class="la"><span class="chip chip-build">FAQ page</span><span>Buyer education</span></div><div class="la"><span class="chip chip-build">Sell My Home</span><span>Seller education</span></div><div class="la"><span class="chip chip-strong">Rotary, boards</span><span>Community involvement</span></div><div class="la"><span class="chip chip-build">Perrysburg dining</span><span>Lifestyle content</span></div></div>
+<div class="callout"><strong>How this improves visibility:</strong> when someone asks what $400,000 buys in Perrysburg or which Maumee neighborhoods feed Anthony Wayne schools, AI quotes whoever wrote the clearest local answer. Your Perrysburg guide already does this well, naming more than 30 subdivisions by starting price. The same treatment for each town you serve gives AI a reason to name you beyond the luxury question.</div>
+<footer class="page-foot"><span>Prepared for Victoria Valle · Maumee, Perrysburg &amp; Toledo, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p10">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>10</span></header>
+<p class="eyebrow">AI Search Simulation</p>
+<h2 class="page-title">What Happens When Consumers Ask</h2>
+<div class="divider"></div>
+
+<div class="tbl-wrap"><table class="tbl sim"><thead><tr><th>What a consumer asks</th><th>Victoria</th><th>What shows up</th></tr></thead><tbody><tr class="grp"><td colspan="3">Discovery · someone who doesn't know you yet</td></tr><tr><td>Best Realtor in Toledo, Ohio</td><td><span class="chip chip-opp">Not yet</span></td><td>Ramsey, HomeLight, Clever and RateMyAgent's Toledo directory pages</td></tr><tr><td>Best real estate agent near Maumee, OH</td><td><span class="chip chip-strong">Named</span></td><td>Your AgentPronto profile, and Luxion at #2 on AgentPronto's Maumee list</td></tr><tr><td>Best listing agent in Toledo, OH</td><td><span class="chip chip-build">Mentioned</span></td><td>AgentPronto's Toledo list, with Luxion at #4 under Garrett's name</td></tr><tr><td>Realtor for first-time homebuyers in Toledo / Lucas County</td><td><span class="chip chip-build">Mentioned</span></td><td>Howard Hanna agent pages and a local brokerage's 2026 guide, your AgentPronto profile further down</td></tr><tr><td>Best luxury Realtor near Perrysburg or Toledo</td><td><span class="chip chip-strong">Named</span></td><td>Your Zillow team profile, AgentPronto and Homes.com</td></tr><tr><td>Realtor for relocation to the Toledo area</td><td><span class="chip chip-opp">Not yet</span></td><td>Howard Hanna agent pages and Toledo.com's relocation page</td></tr><tr><td>Who should I use to sell my home in Toledo?</td><td><span class="chip chip-opp">Not yet</span></td><td>HomeLight, Clever, cash-buyer lists and a Howard Hanna seller guide</td></tr><tr><td>Local Realtor vs. big brokerage in Toledo</td><td><span class="chip chip-build">Mentioned</span></td><td>Bankrate and Wiens &amp; Roth articles, plus AgentPronto's Toledo list</td></tr><tr class="grp"><td colspan="3">Branded · someone who already has your name</td></tr><tr><td>Victoria Valle Luxion Home Team reviews</td><td><span class="chip chip-strong">Named</span></td><td>Your 760 RateMyAgent reviews lead</td></tr><tr><td>Victoria Valle Realtor Maumee, Ohio</td><td><span class="chip chip-strong">Named</span></td><td>Homes.com, HomeLight, AgentPronto and RateMyAgent</td></tr><tr><td>Is Victoria Valle a good Realtor?</td><td><span class="chip chip-strong">Named</span></td><td>RateMyAgent review pages and HomeLight</td></tr><tr><td>Victoria Valle real estate license Ohio</td><td><span class="chip chip-build">Mentioned</span></td><td>License number on RateMyAgent and AgentPronto, no state record shown</td></tr></tbody></table></div>
+<div class="sim-foot"><p><b>Discovery:</b> named in 2 of 8, mentioned in 3. <b>Branded:</b> named in 3 of 4, mentioned in 1.</p><p class="tiny">All 12 queries in the audit bank, run December 2, 2026 through the web sources AI tools draw from. Results are directional and change month to month.</p></div>
+<div class="callout"><strong>The biggest opening:</strong> on two of the three "mentioned" discovery answers, the Luxion Home Team ranks on AgentPronto's Toledo list but displays under Garrett's name. Showing "Victoria Valle" on that listing could move both from mentioned to named without publishing anything new.</div>
+<footer class="page-foot"><span>Prepared for Victoria Valle · Maumee, Perrysburg &amp; Toledo, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p11">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>11</span></header>
+<p class="eyebrow">Search Presence</p>
+<h2 class="page-title">Where Your Name Travels Online</h2>
+<div class="divider"></div>
+
+<div class="two-col wide-left">
+ <div><div class="meter"><div class="meter-top"><span>Google Search</span><span class="meter-v">Five of your profiles on page one</span></div><div class="bar"><i class="fill-strong" style="width:90%"></i></div></div><div class="meter"><div class="meter-top"><span>Google Maps</span><span class="meter-v">Pin on Briarfield Blvd, 268 reviews</span></div><div class="bar"><i class="fill-strong" style="width:88%"></i></div></div><div class="meter"><div class="meter-top"><span>AI results</span><span class="meter-v">Named for luxury and Maumee</span></div><div class="bar"><i class="fill-build" style="width:55%"></i></div></div><div class="meter"><div class="meter-top"><span>Brokerage website</span><span class="meter-v">Confirm your Danberry roster page</span></div><div class="bar"><i class="fill-build" style="width:45%"></i></div></div><div class="meter"><div class="meter-top"><span>Directory listings</span><span class="meter-v">RateMyAgent, Zillow, Homes.com, HomeLight, AgentPronto</span></div><div class="bar"><i class="fill-strong" style="width:85%"></i></div></div><div class="meter"><div class="meter-top"><span>Third-party mentions</span><span class="meter-v">2019 Toledo Chamber spotlight</span></div><div class="bar"><i class="fill-opp" style="width:30%"></i></div></div><div class="meter"><div class="meter-top"><span>Local news</span><span class="meter-v">No recent articles found</span></div><div class="bar"><i class="fill-opp" style="width:8%"></i></div></div><div class="meter"><div class="meter-top"><span>Industry websites</span><span class="meter-v">RateMyAgent award pages</span></div><div class="bar"><i class="fill-build" style="width:45%"></i></div></div></div>
+ <div class="stack">
+  <div class="callout"><strong>Why third-party mentions matter:</strong> AI trusts what other sites say about you more than what you say about yourself. A National Agent of the Year from Maumee is a story local editors run, and right now the web has no news coverage of it.</div>
+  <div class="mini-card"><p class="mini-h">Three places to earn a mention</p><ul class="arrows">
+   <li>Toledo Business Journal or The Blade: the 2023 National Agent of the Year award and the team's 92 sales this year</li>
+   <li>Toledo Regional Chamber: update the 2019 spotlight, which still says "Victoria's Luxury Home Team"</li>
+   <li>Maumee Rotary and the Boys &amp; Girls Clubs of Toledo: a sponsor or board listing that names you and the team</li></ul></div>
+ </div>
+</div>
+<footer class="page-foot"><span>Prepared for Victoria Valle · Maumee, Perrysburg &amp; Toledo, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p12">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>12</span></header>
+<p class="eyebrow">Local Content Evaluation</p>
+<h2 class="page-title">Three Pages That Would Change the Answer</h2>
+<div class="divider"></div>
+
+<div class="la-grid ten"><div class="la"><span class="chip chip-opp">Not yet</span><span>Market updates</span></div><div class="la"><span class="chip chip-strong">Perrysburg</span><span>Neighborhood spotlights</span></div><div class="la"><span class="chip chip-build">Perrysburg</span><span>Community events</span></div><div class="la"><span class="chip chip-build">One line</span><span>School information</span></div><div class="la"><span class="chip chip-build">Perrysburg</span><span>Local businesses</span></div><div class="la"><span class="chip chip-build">FAQ</span><span>Buying tips</span></div><div class="la"><span class="chip chip-strong">Live</span><span>Selling tips</span></div><div class="la"><span class="chip chip-build">General</span><span>FAQs</span></div><div class="la"><span class="chip chip-build">Team video</span><span>Moving advice</span></div><div class="la"><span class="chip chip-opp">Not yet</span><span>Home maintenance</span></div></div>
+<div class="starter">
+ <div class="st"><span class="st-n">1</span><p class="st-t">Living in Maumee: Neighborhoods, Schools and Uptown</p><p class="st-d">Uptown Maumee on Conant Street, Side Cut Metropark, and the line between Maumee City and Anthony Wayne schools, built like your Perrysburg guide.</p></div>
+ <div class="st"><span class="st-n">2</span><p class="st-t">Pricing a Home by School District in Lucas and Wood Counties</p><p class="st-d">Your bio says you price against the district behind the address. Write that method down with Perrysburg, Anthony Wayne, Sylvania and Ottawa Hills examples.</p></div>
+ <div class="st"><span class="st-n">3</span><p class="st-t">Relocating to Toledo for ProMedica, Mercy Health or UToledo</p><p class="st-d">A guide for the executives and physicians your bio already serves, linked to the team's Moving to Toledo videos.</p></div>
+</div>
+<p class="mini-h">A content calendar your towns already hand you</p>
+<div class="cal-row"><div class="cal"><p class="cal-d">February</p><p class="cal-t">Perrysburg Winterfest</p><p class="cal-p">Downtown Louisiana Ave</p></div><div class="cal"><p class="cal-d">August</p><p class="cal-t">Maumee Summer Fair</p><p class="cal-p">Uptown Maumee, Conant St</p></div><div class="cal"><p class="cal-d">September</p><p class="cal-t">Harrison Rally Day</p><p class="cal-p">Downtown Perrysburg</p></div><div class="cal"><p class="cal-d">Nov to Dec</p><p class="cal-t">Lights Before Christmas</p><p class="cal-p">The Toledo Zoo</p></div></div>
+<p class="note">One small fix: the Perrysburg page, updated December 1, has an editing note under Community Events ("Yes. The long alphabetical chart is accurate, but it makes the reader work too hard.") that can come out. After that, one helpful local page every two weeks builds more trust than ten written in one weekend.</p>
+<footer class="page-foot"><span>Prepared for Victoria Valle · Maumee, Perrysburg &amp; Toledo, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p13">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>13</span></header>
+<p class="eyebrow">Google Business Profile</p>
+<h2 class="page-title">Your Strongest Asset, Ready for a Tune-Up</h2>
+<div class="divider"></div>
+
+<div class="gbp-top"><div class="gbp-badge"><p class="gbp-r">5.0</p><p class="gbp-s">★★★★★</p><p class="gbp-c">268 Google reviews</p></div>
+<p class="lede">Your Google profile is the record AI checks first for "near me" questions, and 268 five-star reviews put you well ahead of most agents in the region. Three teammates also have profiles at the same address, which is good for the team. Making yours the most complete one keeps the Luxion name tied to you.</p></div>
+<div class="gb-grid"><div class="gb"><span class="chip chip-strong">Done</span><div><p class="gb-n">Profile exists</p><p class="gb-d">Victoria Valle, Luxion Home Team / Danberry Company</p></div></div><div class="gb"><span class="chip chip-strong">Done</span><div><p class="gb-n">Verification</p><p class="gb-d">Live on Maps at Briarfield Blvd</p></div></div><div class="gb"><span class="chip chip-build">Refine</span><div><p class="gb-n">Business description</p><p class="gb-d">Paste the description below</p></div></div><div class="gb"><span class="chip chip-build">Refine</span><div><p class="gb-n">Categories</p><p class="gb-d">Add Real estate agent as primary</p></div></div><div class="gb"><span class="chip chip-build">Refine</span><div><p class="gb-n">Photos</p><p class="gb-d">Fort Meigs, Uptown Maumee, Levis Commons, sold homes</p></div></div><div class="gb"><span class="chip chip-build">Refine</span><div><p class="gb-n">Google Posts</p><p class="gb-d">One post a week, starting with a new local page</p></div></div><div class="gb"><span class="chip chip-strong">Done</span><div><p class="gb-n">Reviews</p><p class="gb-d">268 at 5.0, reply to each one</p></div></div><div class="gb"><span class="chip chip-build">Refine</span><div><p class="gb-n">Service areas</p><p class="gb-d">Maumee, Perrysburg, Sylvania, Toledo, Ottawa Hills, Waterville, Whitehouse</p></div></div><div class="gb"><span class="chip chip-build">Refine</span><div><p class="gb-n">Questions and answers</p><p class="gb-d">Answer school and relocation questions in posts</p></div></div></div>
+<div class="script"><p class="script-k">Copy and paste · Business description</p><p class="script-t">Victoria Valle leads the Luxion Home Team at The Danberry Co., Realtors, helping buyers and sellers in Maumee, Perrysburg, Sylvania, Ottawa Hills, Waterville, Whitehouse and Toledo. Licensed since 1999 and named RateMyAgent's 2023 National Agent of the Year, Victoria specializes in luxury listings and relocation, pricing every home against local sales and the school district behind the address.</p></div>
+<p class="tiny">Category and service-area items reflect what's visible publicly. Check the profile's dashboard for current settings before changing anything.</p>
+<footer class="page-foot"><span>Prepared for Victoria Valle · Maumee, Perrysburg &amp; Toledo, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p14">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>14</span></header>
+<p class="eyebrow">Social Presence</p>
+<h2 class="page-title">The Channels Are Built. Now Point Them at Your Towns.</h2>
+<div class="divider"></div>
+
+<div class="plat-grid"><div class="plat"><p class="plat-n">Facebook</p><p class="plat-c">Found</p><p class="plat-d">/luxionhometeam</p><span class="chip chip-build">Team name</span></div><div class="plat"><p class="plat-n">LinkedIn</p><p class="plat-c">Found</p><p class="plat-d">/in/victoriarealty</p><span class="chip chip-build">Add name to URL</span></div><div class="plat"><p class="plat-n">Instagram</p><p class="plat-c">Found</p><p class="plat-d">@victorialuxionhomes</p><span class="chip chip-strong">Name in handle</span></div><div class="plat"><p class="plat-n">YouTube</p><p class="plat-c">Found</p><p class="plat-d">@luxionhomes plus Garrett's Moving to Toledo</p><span class="chip chip-build">Team channel</span></div></div>
+<div class="two-col">
+ <div><div class="meter"><div class="meter-top"><span>Posting consistency</span><span class="meter-v"></span></div><div class="bar"><i class="fill-build" style="width:55%"></i></div></div><div class="meter"><div class="meter-top"><span>Professional branding</span><span class="meter-v"></span></div><div class="bar"><i class="fill-strong" style="width:75%"></i></div></div><div class="meter"><div class="meter-top"><span>Consumer education</span><span class="meter-v"></span></div><div class="bar"><i class="fill-build" style="width:45%"></i></div></div><div class="meter"><div class="meter-top"><span>Local relevance</span><span class="meter-v"></span></div><div class="bar"><i class="fill-build" style="width:50%"></i></div></div><div class="meter"><div class="meter-top"><span>Overall effectiveness</span><span class="meter-v"></span></div><div class="bar"><i class="fill-build" style="width:55%"></i></div></div><p class="tiny">Based on what's publicly visible to search tools. Private posts and personal accounts aren't readable from outside, so these are estimates.</p>
+ <div class="callout" style="margin-top:12px"><strong>One easy change:</strong> a LinkedIn URL of /in/victoria-valle-realtor and a headline of "Victoria Valle | Luxury Listing Specialist, Luxion Home Team at The Danberry Co. | Maumee &amp; Perrysburg" gives AI one more page that matches your bio word for word.</div></div>
+ <div class="mini-card"><p class="mini-h">A simple monthly rhythm</p><ul class="arrows">
+  <li><b>Week 1:</b> share your newest community page on Facebook and LinkedIn</li>
+  <li><b>Week 2:</b> a 60-second video from Fort Meigs, Side Cut Metropark or Levis Commons</li>
+  <li><b>Week 3:</b> a seller story with the town named (with the client's permission)</li>
+  <li><b>Week 4:</b> a monthly Maumee and Perrysburg market number, in your own words</li></ul>
+  <p class="note">A relocating buyer already credited Garrett's videos with helping them learn the area. Linking those videos from your site connects that trust to the whole team.</p></div>
+</div>
+<footer class="page-foot"><span>Prepared for Victoria Valle · Maumee, Perrysburg &amp; Toledo, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p15">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>15</span></header>
+<p class="eyebrow">Your Community Footprint</p>
+<h2 class="page-title">Deep Roots, Ready to Show Online</h2>
+<div class="divider"></div>
+
+<div class="fp-top"><div class="fp-score"><svg class="ring" viewBox="0 0 130 130" width="130" height="130" role="img" aria-label="Community Footprint 52 out of 100">
+<circle cx="65.0" cy="65.0" r="58.5" fill="none" stroke="var(--light-gray)" stroke-width="12"/>
+<circle cx="65.0" cy="65.0" r="58.5" fill="none" class="arc-build" stroke-width="12" stroke-linecap="round"
+ stroke-dasharray="191.1 367.6" transform="rotate(-90 65.0 65.0)"/>
+<text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" fill="var(--navy)" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="39">52</text>
+</svg><p class="band-label">Competitive</p><p class="tiny">Community Footprint Score</p></div>
+<div class="fp-bars"><div class="meter"><div class="meter-top"><span>Sales history online</span><span class="meter-v">95</span></div><div class="bar"><i class="fill-strong" style="width:95%"></i></div></div><div class="meter"><div class="meter-top"><span>Client stories online</span><span class="meter-v">95</span></div><div class="bar"><i class="fill-strong" style="width:95%"></i></div></div><div class="meter"><div class="meter-top"><span>Neighborhood content</span><span class="meter-v">45</span></div><div class="bar"><i class="fill-build" style="width:45%"></i></div></div><div class="meter"><div class="meter-top"><span>School district know-how published</span><span class="meter-v">20</span></div><div class="bar"><i class="fill-opp" style="width:20%"></i></div></div><div class="meter"><div class="meter-top"><span>Chamber and local groups online</span><span class="meter-v">35</span></div><div class="bar"><i class="fill-opp" style="width:35%"></i></div></div><div class="meter"><div class="meter-top"><span>Media and partner mentions</span><span class="meter-v">20</span></div><div class="bar"><i class="fill-opp" style="width:20%"></i></div></div></div></div>
+<div class="flow"><div class="fl">Community Involvement</div><div class="fl">Local Content</div><div class="fl">Search Visibility</div><div class="fl">AI Understanding</div><div class="fl">Consumer Trust</div></div>
+<div class="pl-grid"><div class="pl"><p class="pl-k">Schools</p><p class="pl-v">Perrysburg · Maumee City · Anthony Wayne · Sylvania · Ottawa Hills · Springfield</p></div><div class="pl"><p class="pl-k">Parks</p><p class="pl-v">Side Cut Metropark · Fort Meigs · Oak Openings Preserve · Woodlands Park · Olander Park</p></div><div class="pl"><p class="pl-k">Events</p><p class="pl-v">Maumee Summer Fair · Harrison Rally Day · Perrysburg Winterfest · Lights Before Christmas</p></div><div class="pl"><p class="pl-k">Places</p><p class="pl-v">Uptown Maumee · Levis Commons · Louisiana Ave · Downtown Sylvania</p></div><div class="pl"><p class="pl-k">Organizations</p><p class="pl-v">Maumee Rotary · Boys &amp; Girls Clubs of Toledo · Esperanza · Toledo Regional Chamber</p></div><div class="pl"><p class="pl-k">Employers</p><p class="pl-v">ProMedica · Mercy Health · University of Toledo · Owens Corning</p></div></div>
+<div class="script"><p class="script-k">Copy and paste · Note to the Chamber or a board you serve</p><p class="script-t">Hi [Name], the Chamber's 2019 spotlight on our team still lists us as Victoria's Luxury Home Team. We're now the Luxion Home Team at The Danberry Co., Realtors, and I was named RateMyAgent's 2023 National Agent of the Year. Could we update the listing, or would a short refreshed spotlight work? I'm happy to send a new bio and photo.</p></div>
+<footer class="page-foot"><span>Prepared for Victoria Valle · Maumee, Perrysburg &amp; Toledo, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page dark" id="p16">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>16</span></header>
+<p class="eyebrow">Three Biggest Opportunities</p>
+<h2 class="page-title">The Moves That Change the Answer</h2>
+<div class="divider"></div>
+<div class="moves"><div class="move"><p class="move-rank">1</p><p class="move-title">Put One Name on Every Profile</p><p class="move-body">Use one brokerage name, one team name and your name on every listing, ask AgentPronto to show you on the team's Toledo listing, and fix the license typo.</p>
+<p class="move-why"><b>Why it matters:</b> Two Toledo answers already show the team under Garrett's name. Your name on that listing turns them into recommendations.</p>
+<div class="move-meta"><div><p class="mm-k">Impact</p><p class="mm-v">High</p></div><div><p class="mm-k">Difficulty</p><p class="mm-v">Easy</p></div><div class="mm-wide"><p class="mm-k">Time</p><p class="mm-v">2 to 3 hours</p></div></div></div><div class="move"><p class="move-rank">2</p><p class="move-title">Give Every Town a Guide</p><p class="move-body">Copy the Perrysburg format for Maumee, Sylvania, Ottawa Hills and Waterville, then add a school-district pricing page.</p>
+<p class="move-why"><b>Why it matters:</b> Only Perrysburg has a guide today. Each new town page gives AI a local answer with your name on it.</p>
+<div class="move-meta"><div><p class="mm-k">Impact</p><p class="mm-v">High</p></div><div><p class="mm-k">Difficulty</p><p class="mm-v">Moderate</p></div><div class="mm-wide"><p class="mm-k">Time</p><p class="mm-v">About 2 hours per page</p></div></div></div><div class="move"><p class="move-rank">3</p><p class="move-title">Own Toledo's Relocation Answer</p><p class="move-body">Publish the relocation guide, link the team's Moving to Toledo videos, and pitch the National Agent of the Year story to local media.</p>
+<p class="move-why"><b>Why it matters:</b> Relocation and "best Realtor in Toledo" go to directories today. A guide plus local press gives AI a reason to name you.</p>
+<div class="move-meta"><div><p class="mm-k">Impact</p><p class="mm-v">High</p></div><div><p class="mm-k">Difficulty</p><p class="mm-v">Moderate</p></div><div class="mm-wide"><p class="mm-k">Time</p><p class="mm-v">4 to 6 hours over a month</p></div></div></div></div>
+<footer class="page-foot"><span>Prepared for Victoria Valle · Maumee, Perrysburg &amp; Toledo, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p17">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>17</span></header>
+<p class="eyebrow">90-Day Action Plan</p>
+<h2 class="page-title">One Month at a Time</h2>
+<div class="divider"></div>
+
+<div class="timeline"><span class="tl-dot"></span><span class="tl-line"></span><span class="tl-dot"></span><span class="tl-line"></span><span class="tl-dot"></span></div>
+<div class="phases"><div class="phase"><p class="phase-l">Month One</p><p class="phase-t">Quick Wins</p><ul class="phase-i"><li>Agree on one brokerage name with your broker</li><li>Update Zillow, Homes.com, HomeLight, AgentPronto and RateMyAgent</li><li>Fix the AgentPronto license number</li><li>Remove the editing note from the Perrysburg page</li><li>Add Real estate agent and service areas to your Google profile</li></ul></div><div class="phase"><p class="phase-l">Month Two</p><p class="phase-t">Authority Building</p><ul class="phase-i"><li>Publish "Living in Maumee"</li><li>Publish the school-district pricing page</li><li>Ask the Chamber to refresh the 2019 spotlight</li><li>Pitch the National Agent of the Year story to Toledo Business Journal</li><li>Claim your Realtor.com profile</li></ul></div><div class="phase"><p class="phase-l">Month Three</p><p class="phase-t">Content Consistency</p><ul class="phase-i"><li>Publish the Toledo relocation guide</li><li>Start a monthly Maumee and Perrysburg market update</li><li>Add Sylvania and Ottawa Hills guides</li><li>Post one Google update a week</li><li>Re-run this audit and compare the trend</li></ul></div></div>
+<div class="callout"><strong>Keep score:</strong> add "Where did you first hear about us?" to the team's intake for every new client. With 90-plus sales a year, three months of answers will show exactly which pages and profiles are bringing people in.</div>
+<footer class="page-foot"><span>Prepared for Victoria Valle · Maumee, Perrysburg &amp; Toledo, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p18">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>18</span></header>
+<p class="eyebrow">AI Visibility Roadmap</p>
+<h2 class="page-title">From Top Reviewed to Top Recommended</h2>
+<div class="divider"></div>
+
+<div class="roadmap"><div class="rm here"><span class="rm-n">1</span><span class="rm-t">Current Visibility</span><span class="rm-you">You are here · 54</span></div><div class="rm"><span class="rm-n">2</span><span class="rm-t">Better Google Presence</span></div><div class="rm"><span class="rm-n">3</span><span class="rm-t">More Local Authority</span></div><div class="rm"><span class="rm-n">4</span><span class="rm-t">More Helpful Content</span></div><div class="rm"><span class="rm-n">5</span><span class="rm-t">Stronger AI Understanding</span></div><div class="rm"><span class="rm-n">6</span><span class="rm-t">Greater Consumer Trust</span></div><div class="rm"><span class="rm-n">7</span><span class="rm-t">More Conversations</span></div></div>
+<p class="lede center">Each step builds on the one before it. You're starting further up this path than most agents in Northwest Ohio, and the first two steps are almost entirely within your control this month.</p>
+<footer class="page-foot"><span>Prepared for Victoria Valle · Maumee, Perrysburg &amp; Toledo, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p19">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>19</span></header>
+<p class="eyebrow">Additional Resources</p>
+<h2 class="page-title">Optional Next Steps</h2>
+<div class="divider"></div>
+
+<p class="lede">These guides from the Business Growth Library go deeper on each recommendation, whenever you're ready.</p>
+<div class="res-grid"><a class="res" href="https://bsnyder614.github.io/Reports/business-growth-library/google-business-profile/" target="_blank" rel="noopener"><p class="res-t">Google Visibility Blueprint</p><p class="res-d">Getting the most from a Google Business Profile that AI and consumers trust.</p><span class="res-go">Open resource →</span></a><a class="res" href="https://bsnyder614.github.io/Reports/business-growth-library/local-authority-blueprint/" target="_blank" rel="noopener"><p class="res-t">Local Authority Blueprint</p><p class="res-d">Turning neighborhood and market knowledge into published local pages.</p><span class="res-go">Open resource →</span></a><a class="res" href="https://bsnyder614.github.io/Reports/business-growth-library/hometown-podcast-playbook/" target="_blank" rel="noopener"><p class="res-t">Hometown Podcast Playbook</p><p class="res-d">Community conversations that earn outside mentions and local trust.</p><span class="res-go">Open resource →</span></a><a class="res" href="https://bsnyder614.github.io/Reports/business-growth-library/closing-table-review-playbook/" target="_blank" rel="noopener"><p class="res-t">Closing Table Review Playbook</p><p class="res-d">A repeatable way to turn every closing into a review that names the town and the agent.</p><span class="res-go">Open resource →</span></a></div>
+<div class="gloss"><div><p class="gl-t">Discovery search</p><p class="gl-d">Searching for a type of help, not a name, like "best Realtor near me."</p></div><div><p class="gl-t">Branded search</p><p class="gl-d">Searching for a Realtor by name.</p></div><div><p class="gl-t">NAP consistency</p><p class="gl-d">Name, address and phone matching exactly on every site.</p></div><div><p class="gl-t">Fragmented identity</p><p class="gl-d">When one agent's business shows up under several names, like a team listing displayed under a teammate.</p></div></div>
+<p class="tiny">General guidance, not legal advice. Confirm review, advertising and team-naming rules with your broker, and keep Fair Housing and Ohio license display rules in mind for anything you publish, especially school content.</p>
+<footer class="page-foot"><span>Prepared for Victoria Valle · Maumee, Perrysburg &amp; Toledo, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="back" id="p20">
+<h2>Ohio's Most Reviewed.<br><span>Next, the First Name AI Gives.</span></h2>
+<p>Victoria's clients have written more than 1,400 five-star reviews about her and the Luxion Home Team. The next step is making sure every question a Northwest Ohio family asks AI can lead back to her, and it's a conversation worth continuing whenever you're ready.</p>
+<div class="cover-divider"></div>
+<p class="cover-branding">Brian Snyder</p>
+<p class="back-l">Building Better Businesses. Building Better Lives.</p>
+<p class="back-c">614-306-3051 · bsnyder@uhm.com</p>
+</section>
+</main></body></html>
