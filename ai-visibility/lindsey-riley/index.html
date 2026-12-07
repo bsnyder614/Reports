@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Lindsey Riley AI Visibility Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>/* Layout: stacked report pages (navy cover, paper pages, navy feature pages), LO series brand kit */
+:root{
+  --navy:#1B2A4A; --navy-mid:#243660; --gold:#C9A84C; --gold-light:#E8C96A; --gold-pale:#F5EDD6;
+  --white:#FFFFFF; --off-white:#F7F8FA; --paper:#FFFFFF; --light-gray:#E8ECF2; --mid-gray:#6B7A90; --dark-gray:#2D3748;
+  --strong:#2E7D5B; --strong-bg:#DDF3E8; --build:#9A7A1F; --build-bg:#F5EDD6; --opp:#A5561A; --opp-bg:#FBEBDD;
+  --display:'Montserrat', 'Helvetica Neue', Arial, sans-serif; --body:'Open Sans', 'Segoe UI', Arial, sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+body{background:var(--off-white);color:var(--dark-gray);font-family:var(--body);line-height:1.55;margin:0}
+.report{padding:24px 16px;display:flex;flex-direction:column;gap:24px;align-items:center}
+p{margin:0}
+b,strong{color:var(--navy);font-weight:700}
+
+/* ---- page shell ---- */
+.page,.cover,.back{width:100%;max-width:880px;border-radius:14px;box-shadow:0 1px 3px rgba(27,42,74,.08),0 8px 28px rgba(27,42,74,.06);position:relative;overflow:hidden}
+.page{background:var(--paper);padding:34px 44px 30px;display:flex;flex-direction:column;gap:18px}
+.page-head,.page-foot{display:flex;justify-content:space-between;font-family:var(--display);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mid-gray)}
+.page-head span:last-child{color:var(--gold);font-size:12px}
+.page-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--light-gray);font-weight:600;letter-spacing:1.5px}
+.eyebrow{font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.page-title{font-family:var(--display);font-size:clamp(24px,4vw,33px);font-weight:900;color:var(--navy);line-height:1.12;margin:-10px 0 0;text-wrap:balance}
+.divider{height:3px;width:100%;background:linear-gradient(90deg,var(--gold),transparent);border-radius:2px;margin-top:-6px}
+.lede{font-size:15.5px;max-width:68ch;color:var(--dark-gray)}
+.lede.center{text-align:center;margin:0 auto}
+.note{font-size:13px;color:var(--mid-gray);margin-top:10px}
+.tiny{font-size:11px;color:var(--mid-gray)}
+.mini-h{font-family:var(--display);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--navy);margin-bottom:10px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.two-col>*{min-width:0}
+.two-col.wide-left{grid-template-columns:1.25fr 1fr}
+.stack{display:flex;flex-direction:column;gap:14px}
+
+/* dark pages */
+.page.dark{background:var(--navy);color:rgba(255,255,255,.8)}
+.page.dark .page-title{color:var(--white)}
+.page.dark .page-head,.page.dark .page-foot{color:rgba(255,255,255,.45);border-color:rgba(255,255,255,.1)}
+.page.dark b,.page.dark strong{color:var(--white)}
+
+/* chips */
+.chip{display:inline-block;font-family:var(--display);font-size:10.5px;font-weight:700;letter-spacing:.3px;border-radius:20px;padding:3px 10px;white-space:nowrap;align-self:flex-start}
+.chip-strong{background:var(--strong-bg);color:var(--strong)}
+.chip-build{background:var(--build-bg);color:var(--build)}
+.chip-opp{background:var(--opp-bg);color:var(--opp)}
+
+/* rings */
+.ring{display:block;max-width:100%;height:auto}
+.arc-strong{stroke:var(--strong)} .arc-build{stroke:var(--gold)} .arc-opp{stroke:#D08A4E}
+.page.dark .arc-opp{stroke:#E0A26A}
+.band-label{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--navy);margin-top:8px}
+
+/* callouts / scripts */
+.callout{background:var(--gold-pale);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:14px 18px;font-size:13.5px;line-height:1.6}
+.page.dark .callout{background:rgba(201,168,76,.12);color:rgba(255,255,255,.85)}
+.script{background:var(--navy);border-radius:10px;padding:16px 18px;color:rgba(255,255,255,.88)}
+.script-k{font-family:var(--display);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.script-t{font-size:13px;line-height:1.6;font-style:italic}
+.list-card,.mini-card{background:var(--off-white);border-radius:12px;padding:18px 20px;border-top:3px solid var(--navy)}
+.list-card.gold{border-top-color:var(--gold)}
+.list-k{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--navy);margin-bottom:10px}
+ul.ticks,ul.arrows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+ul.ticks li,ul.arrows li{padding-left:22px;position:relative;font-size:13.5px;line-height:1.55}
+ul.ticks li::before{content:"✓";position:absolute;left:0;color:var(--strong);font-weight:700}
+ul.arrows li::before{content:"→";position:absolute;left:0;color:var(--gold);font-weight:700}
+
+/* cover */
+.cover{background:var(--navy);color:var(--white);text-align:center;padding:64px 40px 80px;display:flex;flex-direction:column;align-items:center}
+.cover::before{content:"";position:absolute;top:-80px;right:-80px;width:380px;height:380px;border-radius:50%;background:rgba(201,168,76,.08)}
+.cover::after{content:"";position:absolute;bottom:-100px;left:-60px;width:300px;height:300px;border-radius:50%;background:rgba(201,168,76,.06)}
+.cover>*{position:relative;z-index:1}
+.cover-eyebrow{font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.cover-prep{font-family:var(--display);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:6px}
+.cover-name{font-family:var(--display);font-size:clamp(50px,9vw,86px);font-weight:900;line-height:1;letter-spacing:-1px;margin:0 0 12px}
+.cover-name span{color:var(--gold)}
+.cover-title{font-family:var(--display);font-size:14px;font-weight:600;color:rgba(255,255,255,.65);letter-spacing:.5px;margin-bottom:32px;max-width:560px}
+.cover-divider{width:60px;height:3px;background:var(--gold);margin:0 auto 32px}
+.cover-headline{font-family:var(--display);font-size:clamp(22px,3.6vw,30px);font-weight:800;line-height:1.25;max-width:640px;margin:0 0 16px;text-wrap:balance}
+.cover-sub{font-size:15px;color:rgba(255,255,255,.62);max-width:520px;margin-bottom:40px}
+.cover-score-pill{background:rgba(201,168,76,.15);border:2px solid var(--gold);border-radius:50px;padding:12px 34px;display:inline-flex;align-items:center;gap:16px;margin-bottom:40px}
+.cover-score-number{font-family:var(--display);font-size:42px;font-weight:900;color:var(--gold);line-height:1}
+.cover-score-label{text-align:left}
+.cover-score-label .band{display:block;font-family:var(--display);font-size:17px;font-weight:800}
+.cover-score-label .out-of{display:block;font-size:12px;color:rgba(255,255,255,.5)}
+.cover-branding{font-family:var(--display);font-size:12px;font-weight:700;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.cover-footer{position:absolute;bottom:26px;left:0;right:0;display:flex;justify-content:space-between;gap:12px;padding:0 36px;font-family:var(--display);font-size:10.5px;letter-spacing:1px;color:rgba(255,255,255,.35)}
+
+/* p2 */
+.exec-top{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.exec-top>*{min-width:0}
+.exec-score{text-align:center}
+.exec-para{font-size:15px;line-height:1.7}
+
+/* p3 */
+.prompt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.prompt{display:flex;gap:10px;align-items:center;background:var(--off-white);border:1px solid var(--light-gray);border-radius:26px;padding:10px 14px;font-size:13px;font-weight:600;color:var(--navy);min-width:0}
+.prompt-ic{flex:none;width:22px;height:22px;border-radius:50%;background:var(--navy);color:var(--gold);font-family:var(--display);font-weight:900;font-size:12px;display:grid;place-items:center}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{background:var(--navy);border-radius:12px;padding:18px;color:rgba(255,255,255,.7)}
+.step-n{font-family:var(--display);font-weight:900;font-size:30px;color:rgba(201,168,76,.45);line-height:1}
+.step-t{font-family:var(--display);font-weight:800;color:var(--white);font-size:15px;margin:8px 0 4px}
+.step-d{font-size:12.5px}
+
+/* p4 */
+.score-hero{display:flex;gap:32px;align-items:center;flex-wrap:wrap}
+.big-score{text-align:center}
+.big-band{display:block;font-family:var(--display);font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--white);margin-top:8px}
+.big-sub{display:block;font-size:11px;color:rgba(255,255,255,.45)}
+.score-read{flex:1;min-width:240px;display:flex;flex-direction:column;gap:14px}
+.split{display:flex;gap:28px}
+.split-n{font-family:var(--display);font-weight:900;font-size:46px;color:#7FD3A8;line-height:1}
+.split-n.gold{color:var(--gold-light)}
+.split-l{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:4px}
+.score-p{font-size:14.5px;color:rgba(255,255,255,.78)}
+.gauges{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.gauge{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.g-name{font-family:var(--display);font-weight:800;font-size:11.5px;color:var(--white);margin-top:6px;line-height:1.25}
+.g-w{font-size:10px;color:var(--gold);letter-spacing:1px;text-transform:uppercase}
+.g-d{font-size:10.5px;color:rgba(255,255,255,.55);line-height:1.35}
+.key{display:flex;gap:22px;flex-wrap:wrap;font-size:12.5px;color:rgba(255,255,255,.7)}
+.key span{display:inline-flex;gap:7px;align-items:center}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.d-strong{background:var(--strong)} .d-build{background:var(--gold)} .d-opp{background:#E0A26A}
+.bench{font-size:13.5px;background:rgba(255,255,255,.06);border-radius:10px;padding:14px 18px;color:rgba(255,255,255,.8)}
+
+/* p5 pyramid */
+.pyramid{display:flex;flex-direction:column;gap:8px}
+.pyr-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center}
+.pyr-block{height:58px;display:grid;place-items:center;color:var(--white);font-family:var(--display);font-weight:800;font-size:14px;letter-spacing:.5px;margin:0 auto}
+.pb0{width:44%;background:var(--gold);color:var(--navy);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.pb1{width:58%;background:#3B4F78;clip-path:polygon(11% 0,89% 0,100% 100%,0 100%)}
+.pb2{width:72%;background:var(--navy-mid);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+.pb3{width:86%;background:#1F3157;clip-path:polygon(6% 0,94% 0,100% 100%,0 100%)}
+.pb4{width:100%;background:var(--navy);clip-path:polygon(5% 0,95% 0,100% 100%,0 100%)}
+.pb0 span,.pb1 span,.pb2 span,.pb3 span,.pb4 span{padding:0 18%;text-align:center;line-height:1.15}
+.pyr-note{display:flex;flex-direction:column;gap:5px}
+.pn-d{font-size:13px}
+
+/* p6 channels */
+.ch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ch{border:1px solid var(--light-gray);border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.ch-n{font-family:var(--display);font-weight:800;font-size:12.5px;color:var(--navy)}
+.ch-s{font-size:11px;color:var(--mid-gray);margin-bottom:5px;overflow-wrap:anywhere}
+.ch .chip{white-space:normal}
+
+/* p7 reviews */
+.plat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.plat{background:var(--off-white);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.plat-n{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mid-gray)}
+.plat-c{font-family:var(--display);font-weight:900;font-size:24px;color:var(--navy);line-height:1.1}
+.plat-d{font-size:12px;margin-bottom:5px}
+.meter{margin-bottom:11px}
+.meter-top{display:flex;justify-content:space-between;gap:10px;font-family:var(--display);font-weight:700;font-size:12.5px;color:var(--navy);margin-bottom:5px}
+.meter-v{font-family:var(--body);font-weight:500;color:var(--mid-gray);font-size:12px;text-align:right}
+.bar{height:9px;background:var(--light-gray);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px}
+.fill-strong{background:var(--strong)} .fill-build{background:var(--gold)} .fill-opp{background:#D08A4E}
+
+/* p8 */
+.q-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.q{border-top:3px solid var(--navy);background:var(--off-white);border-radius:0 0 10px 10px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.q-q{font-family:var(--display);font-weight:800;color:var(--navy);font-size:14px}
+.q-a{font-size:12.5px}
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{background:var(--navy);color:rgba(255,255,255,.7);font-family:var(--display);font-size:10px;letter-spacing:1.8px;text-transform:uppercase;text-align:left;padding:9px 12px}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--light-gray);vertical-align:middle}
+.tbl td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+.tbl.sim td:first-child{white-space:normal;font-weight:600}
+.tbl .grp td{background:var(--gold-pale);font-family:var(--display);font-size:10.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy);padding:6px 12px}
+.tbl.sim td:last-child{color:var(--mid-gray);font-size:12px}
+.sim-foot{display:flex;flex-direction:column;gap:3px;font-size:13px}
+
+/* p9 */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:var(--navy);border-radius:12px;padding:16px;text-align:center}
+.stat-n{font-family:var(--display);font-weight:900;font-size:36px;color:var(--gold);line-height:1}
+.stat-l{font-size:11.5px;color:rgba(255,255,255,.7);margin-top:4px;text-transform:uppercase;letter-spacing:1px}
+.la-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.la-grid.ten{grid-template-columns:repeat(5,1fr)}
+.la{display:flex;flex-direction:column;gap:6px;border:1px solid var(--light-gray);border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:600;color:var(--navy);min-width:0}
+
+/* p12 */
+.starter{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.st{background:var(--navy);border-radius:12px;padding:16px;color:rgba(255,255,255,.72);position:relative;overflow:hidden}
+.st::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold)}
+.st-n{font-family:var(--display);font-weight:900;font-size:28px;color:rgba(201,168,76,.4);line-height:1}
+.st-t{font-family:var(--display);font-weight:800;color:var(--white);font-size:14.5px;margin:6px 0 5px;line-height:1.3}
+.st-d{font-size:12.5px}
+.cal-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--light-gray);border-radius:12px;overflow:hidden}
+.cal{padding:12px 14px;border-right:1px solid var(--light-gray);min-width:0}
+.cal:last-child{border-right:0}
+.cal-d{font-family:var(--display);font-weight:800;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
+.cal-t{font-family:var(--display);font-weight:800;color:var(--navy);font-size:13px;margin:4px 0 2px}
+.cal-p{font-size:11.5px;color:var(--mid-gray)}
+
+/* p13 */
+.gbp-top{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.gbp-top>*{min-width:0}
+.gbp-badge{background:var(--navy);border-radius:14px;padding:16px 24px;text-align:center}
+.gbp-r{font-family:var(--display);font-weight:900;font-size:40px;color:var(--white);line-height:1}
+.gbp-s{color:var(--gold);letter-spacing:3px;font-size:16px}
+.gbp-c{font-size:11px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px}
+.gb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gb{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--light-gray);border-radius:10px;padding:11px 12px;min-width:0}
+.gb-n{font-family:var(--display);font-weight:800;font-size:12.5px;color:var(--navy)}
+.gb-d{font-size:11.5px;color:var(--mid-gray)}
+
+/* p15 */
+.fp-top{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.fp-top>*{min-width:0}
+.fp-score{text-align:center}
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.fl{flex:1;min-width:110px;background:var(--navy);color:var(--white);font-family:var(--display);font-weight:800;font-size:12px;text-align:center;padding:12px 18px;clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%,12% 50%);display:grid;place-items:center;line-height:1.2}
+.fl:first-child{clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%)}
+.fl:nth-child(even){background:var(--navy-mid)}
+.fl:last-child{background:var(--gold);color:var(--navy)}
+.pl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pl{background:var(--off-white);border-radius:10px;padding:11px 13px;min-width:0}
+.pl-k{font-family:var(--display);font-weight:800;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
+.pl-v{font-size:12px;margin-top:3px}
+
+/* p16 */
+.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.move{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:20px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;min-width:0}
+.move::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold)}
+.move-rank{font-family:var(--display);font-weight:900;font-size:40px;color:rgba(201,168,76,.35);line-height:1}
+.move-title{font-family:var(--display);font-weight:800;font-size:16px;color:var(--white);line-height:1.25}
+.move-body{font-size:13px;color:rgba(255,255,255,.75)}
+.move-why{font-size:12.5px;color:rgba(255,255,255,.65)}
+.move-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+.mm-wide{grid-column:1/-1}
+.mm-k{font-family:var(--display);font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
+.mm-v{font-size:12.5px;color:var(--white);font-weight:600}
+
+/* p17 */
+.timeline{display:flex;align-items:center;padding:0 16%}
+.tl-dot{width:16px;height:16px;border-radius:50%;background:var(--gold);flex:none;box-shadow:0 0 0 4px var(--gold-pale)}
+.tl-line{flex:1;height:3px;background:var(--gold-pale)}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-6px}
+.phase{background:var(--navy);border-radius:12px;padding:20px;min-width:0}
+.phase-l{font-family:var(--display);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.phase-t{font-family:var(--display);font-weight:800;color:var(--white);font-size:16px;margin:4px 0 10px}
+.phase-i{list-style:none;margin:0;padding:0}
+.phase-i li{font-size:12.5px;color:rgba(255,255,255,.75);padding:6px 0 6px 16px;border-bottom:1px solid rgba(255,255,255,.08);position:relative;line-height:1.45}
+.phase-i li:last-child{border-bottom:0}
+.phase-i li::before{content:"›";position:absolute;left:0;color:var(--gold);font-weight:700}
+
+/* p18 */
+.roadmap{display:flex;flex-direction:column;align-items:center;gap:0}
+.rm{display:flex;align-items:center;gap:14px;background:var(--off-white);border:1px solid var(--light-gray);border-radius:12px;padding:10px 18px;width:min(100%,460px);position:relative}
+.rm + .rm{margin-top:22px}
+.rm + .rm::before{content:"";position:absolute;top:-22px;left:50%;width:2px;height:22px;background:var(--gold)}
+.rm-n{width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);font-family:var(--display);font-weight:900;font-size:13px;display:grid;place-items:center;flex:none}
+.rm-t{font-family:var(--display);font-weight:800;color:var(--navy);font-size:14.5px}
+.rm.here{background:var(--navy);border-color:var(--navy)}
+.rm.here .rm-t{color:var(--white)}
+.rm.here .rm-n{background:var(--gold);color:var(--navy)}
+.rm-you{margin-left:auto;font-family:var(--display);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
+.rm:last-child{background:var(--gold);border-color:var(--gold)}
+.rm:last-child .rm-n{background:var(--navy)}
+
+/* p19 */
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res{display:flex;flex-direction:column;gap:5px;text-decoration:none;background:var(--navy);border-radius:12px;padding:18px;color:rgba(255,255,255,.72);border-top:3px solid var(--gold);min-width:0}
+.res:hover,.res:focus-visible{background:var(--navy-mid);outline:2px solid var(--gold);outline-offset:2px}
+.res-t{font-family:var(--display);font-weight:800;color:var(--white);font-size:15px}
+.res-d{font-size:12.5px}
+.res-go{font-family:var(--display);font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-top:4px}
+.gloss{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gloss>div{border-top:2px solid var(--light-gray);padding-top:8px;min-width:0}
+.gl-t{font-family:var(--display);font-weight:800;color:var(--navy);font-size:12.5px}
+.gl-d{font-size:11.5px;color:var(--mid-gray)}
+
+/* back */
+.back{background:var(--navy);text-align:center;padding:64px 40px;color:rgba(255,255,255,.65)}
+.back h2{font-family:var(--display);font-weight:900;font-size:clamp(30px,5vw,48px);line-height:1.1;color:var(--white);margin:0 0 18px;text-wrap:balance}
+.back h2 span{color:var(--gold)}
+.back>p{max-width:540px;margin:0 auto 28px;font-size:15px}
+.back .cover-divider{margin:0 auto 20px}
+.back-l{font-size:12px;color:rgba(255,255,255,.4);margin-top:10px}
+.back-c{font-size:12px;color:rgba(255,255,255,.4);margin-top:4px}
+
+/* responsive */
+@media (max-width:760px){
+  .page{padding:26px 20px 22px}
+  .two-col,.two-col.wide-left,.exec-top,.gbp-top,.fp-top{grid-template-columns:1fr}
+  .exec-score,.fp-score{justify-self:center}
+  .prompt-grid,.steps3,.q-grid,.starter,.moves,.phases,.pl-grid,.gb-grid{grid-template-columns:1fr}
+  .gauges{grid-template-columns:repeat(3,1fr)}
+  .plat-grid,.stat-row,.res-grid,.gloss{grid-template-columns:repeat(2,1fr)}
+  .la-grid,.la-grid.ten{grid-template-columns:repeat(2,1fr)}
+  .cal-row{grid-template-columns:1fr 1fr}
+  .cal:nth-child(2){border-right:0} .cal{border-bottom:1px solid var(--light-gray)}
+  .pyr-row{grid-template-columns:1fr;gap:6px}
+  .pb0,.pb1,.pb2,.pb3,.pb4{width:100%}
+  .cover{padding:48px 22px 90px}
+  .cover-footer{flex-direction:column;align-items:center;gap:4px}
+  .timeline{display:none}
+  .fl{flex-basis:100%;clip-path:none!important;border-radius:8px;margin-bottom:6px}
+  .flow{flex-direction:column}
+  .rm-you{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* print / PDF: one report page per sheet */
+@page{size:11in 8.5in;margin:0}
+@media print{
+  body{background:var(--white)}
+  .report{padding:0;gap:0}
+  .page,.cover,.back{max-width:none;width:11in;height:8.5in;border-radius:0;box-shadow:none;break-after:page;page-break-after:always}
+  .cover,.back{justify-content:center}
+  .page{padding:.42in .6in .34in}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.page>*{flex-shrink:0}
+@media print{
+  .tbl.sim td{padding:5px 12px}
+  .tbl .grp td{padding:4px 12px}
+  .page{gap:14px}
+  .cover{padding:40px 40px 64px}
+  .cover-name{font-size:76px}
+  .cover-title{margin-bottom:22px}
+  .cover-divider{margin-bottom:22px}
+  .cover-sub{margin-bottom:26px}
+  .cover-score-pill{margin-bottom:26px}
+  .fp-top .ring{width:112px;height:112px}
+  .fp-bars .meter{margin-bottom:7px}
+  .pl{padding:8px 12px}
+  .gauges .ring{width:92px;height:92px}
+}
+@media print{
+  .tbl td{padding:6px 12px}
+  .tbl.sim td{padding:4px 12px;font-size:12px}
+  .sim-foot{font-size:12px}
+  .q{padding:11px 14px}
+  .fp-top{gap:20px}
+}
+@media print{ #p10,#p15{gap:9px} #p10 .tbl th{padding:7px 12px} }
+@media print{
+  #p1 .cover-sub{margin-bottom:20px} #p1 .cover-score-pill{margin-bottom:20px} #p1 .cover-headline{margin-bottom:10px} #p1 .cover-eyebrow{margin-bottom:14px} #p1{padding-top:30px}
+  #p8{gap:10px} #p8 .tbl td{padding:4px 12px} #p8 .q{padding:9px 12px} #p8 .callout{padding:10px 14px;font-size:12.5px} #p8 .script{padding:12px 14px}
+  #p15{gap:9px} #p15 .pl{padding:6px 10px} #p15 .script{padding:12px 14px}
+}
+</style>
+</head><body><main class="report">
+<section class="cover" id="p1">
+<p class="cover-eyebrow">AI Visibility Index · Realtor Edition</p>
+<p class="cover-prep">Prepared for</p>
+<h1 class="cover-name">LINDSEY<br><span>RILEY</span></h1>
+<p class="cover-title">REALTOR® · Cutler Real Estate · Stow/Cuyahoga Falls · Hudson, Ohio</p>
+<div class="cover-divider"></div>
+<h2 class="cover-headline">How Visible Is Your Business When Consumers Ask AI to Recommend a Realtor?</h2>
+<p class="cover-sub">A personalized look at how Google and AI tools see your business across Hudson, Stow, Cuyahoga Falls and Akron, with practical next steps.</p>
+<div class="cover-score-pill">
+  <div class="cover-score-number">34</div>
+  <div class="cover-score-label"><span class="band">EMERGING</span><span class="out-of">out of 100 · AI Visibility Score</span></div>
+</div>
+<p class="cover-branding">Presented by Brian Snyder</p>
+<div class="cover-footer"><span>Building Better Businesses. Building Better Lives.</span><span>Confidential · December 2026</span></div>
+</section>
+<section class="page" id="p2">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>02</span></header>
+<p class="eyebrow">Executive Summary</p>
+<h2 class="page-title">The Agent Clients Call Patient, Ready to Be Found</h2>
+<div class="divider"></div>
+
+<div class="exec-top">
+  <div class="exec-score"><svg class="ring" viewBox="0 0 150 150" width="150" height="150" role="img" aria-label="Overall 34 out of 100">
+<circle cx="75.0" cy="75.0" r="68.0" fill="none" stroke="var(--light-gray)" stroke-width="13"/>
+<circle cx="75.0" cy="75.0" r="68.0" fill="none" class="arc-opp" stroke-width="13" stroke-linecap="round"
+ stroke-dasharray="145.3 427.3" transform="rotate(-90 75.0 75.0)"/>
+<text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" fill="var(--navy)" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="45">34</text>
+</svg><p class="band-label">Emerging</p><p class="tiny">Overall AI Visibility Score</p></div>
+  <p class="exec-para">Lindsey Riley sold 15 homes over the last 12 months from Cutler Real Estate's Stow office, and her clients keep describing the same person: patient, thorough and quick to explain every step. She carries 69 five-star reviews on RateMyAgent and 44 on Google. Ask AI for a first-time buyer Realtor in Akron and her name already comes up. Ask about Hudson, where she lives, or Stow, where her office sits, and the answer goes to directories and agents from other brokerages. Three changes move that: telling her teacher-and-investor story in every bio, publishing guides for first-time buyers and for Hudson, and giving her Google profile the same attention her clients get.</p>
+</div>
+<div class="two-col">
+  <div class="list-card"><p class="list-k">Three Strengths</p><ul class="ticks">
+    <li><b>Over 110 five-star reviews</b> across RateMyAgent, Google and Cutler's site, with four new ones in the last month.</li>
+    <li><b>A story clients tell for you.</b> One review is titled "heart of a teacher," and many describe a first home.</li>
+    <li><b>Already named by AI</b> for first-time buyers in Akron, through two first-home reviews in the 44313 zip code.</li>
+  </ul></div>
+  <div class="list-card gold"><p class="list-k">Three Opportunities</p><ul class="arrows">
+    <li><b>Show up for your own towns.</b> Hudson and Stow questions go to other agents today.</li>
+    <li><b>Put the story in your bio.</b> Teacher, counselor and investor live only in a Q&amp;A on RateMyAgent.</li>
+    <li><b>Claim the missing profiles.</b> Zillow, Homes.com, Realtor.com and LinkedIn didn't surface.</li>
+  </ul></div>
+</div>
+<footer class="page-foot"><span>Prepared for Lindsey Riley · Hudson, Stow &amp; Cuyahoga Falls, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p3">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>03</span></header>
+<p class="eyebrow">Why This Matters</p>
+<h2 class="page-title">The Search Happens Before the Phone Call</h2>
+<div class="divider"></div>
+
+<p class="lede">Buyers and sellers around Summit County now type questions like these into ChatGPT, Google and Gemini, and the answer often names two or three agents. The consumer never sees a page of search results.</p>
+<div class="prompt-grid"><div class="prompt"><span class="prompt-ic" aria-hidden="true">?</span><span>Best Realtor in Hudson, Ohio</span></div><div class="prompt"><span class="prompt-ic" aria-hidden="true">?</span><span>Best listing agent near me (44224)</span></div><div class="prompt"><span class="prompt-ic" aria-hidden="true">?</span><span>Best buyer's agent in Summit County</span></div><div class="prompt"><span class="prompt-ic" aria-hidden="true">?</span><span>Realtor for first-time homebuyers in Cuyahoga Falls</span></div><div class="prompt"><span class="prompt-ic" aria-hidden="true">?</span><span>Realtor who works with investors near Akron</span></div><div class="prompt"><span class="prompt-ic" aria-hidden="true">?</span><span>Realtor for relocating to Hudson, Ohio</span></div></div>
+<div class="steps3">
+  <div class="step"><span class="step-n">1</span><p class="step-t">AI reads the web</p><p class="step-d">Reviews, directories, local news, your website and your social profiles.</p></div>
+  <div class="step"><span class="step-n">2</span><p class="step-t">It looks for agreement</p><p class="step-d">The same name, the same office and the same specialty said in many places.</p></div>
+  <div class="step"><span class="step-n">3</span><p class="step-t">It names who it understands</p><p class="step-d">Agents with a clear, repeated story get recommended. The rest get left out of the answer.</p></div>
+</div>
+<div class="callout"><strong>The big idea:</strong> AI can only recommend a professional it understands. Lindsey's clients already describe a former teacher who makes first-time buyers feel confident. When her own profiles say the same thing and name the same towns, AI has a reason to put her name in the answer.</div>
+<footer class="page-foot"><span>Prepared for Lindsey Riley · Hudson, Stow &amp; Cuyahoga Falls, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page dark" id="p4">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>04</span></header>
+<p class="eyebrow">AI Visibility Score</p>
+<h2 class="page-title">Your Score. Your Starting Point.</h2>
+<div class="divider"></div>
+
+<div class="score-hero">
+  <div class="big-score"><svg class="ring" viewBox="0 0 170 170" width="170" height="170" role="img" aria-label="Overall 34 out of 100">
+<circle cx="85.0" cy="85.0" r="77.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14"/>
+<circle cx="85.0" cy="85.0" r="77.5" fill="none" class="arc-opp" stroke-width="14" stroke-linecap="round"
+ stroke-dasharray="165.6 486.9" transform="rotate(-90 85.0 85.0)"/>
+<text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" fill="var(--white)" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="51">34</text>
+</svg><span class="big-band">Emerging</span><span class="big-sub">out of 100</span></div>
+  <div class="score-read">
+    <div class="split"><div><p class="split-n">80</p><p class="split-l">Searched by name</p></div><div><p class="split-n gold">22</p><p class="split-l">Found by strangers</p></div></div>
+    <p class="score-p">Search for Lindsey by name and you find her Cutler page, 69 RateMyAgent reviews and 44 Google reviews, all at five stars. Strangers asking about first-time buyers in Akron find her too. The Hudson, Stow, seller and investor questions are where the next points are, and they move fastest once her bio tells her story and a few local pages are live.</p>
+  </div>
+</div>
+<div class="gauges"><div class="gauge"><svg class="ring" viewBox="0 0 104 104" width="104" height="104" role="img" aria-label="Discovery Presence 22 out of 100">
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/>
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" class="arc-opp" stroke-width="10" stroke-linecap="round"
+ stroke-dasharray="64.3 292.2" transform="rotate(-90 52.0 52.0)"/>
+<text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" fill="var(--white)" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="31">22</text>
+</svg><p class="g-name">Discovery Presence</p><p class="g-w">Weight 30%</p><p class="g-d">Found when strangers ask</p></div><div class="gauge"><svg class="ring" viewBox="0 0 104 104" width="104" height="104" role="img" aria-label="Outside Authority 15 out of 100">
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/>
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" class="arc-opp" stroke-width="10" stroke-linecap="round"
+ stroke-dasharray="43.8 292.2" transform="rotate(-90 52.0 52.0)"/>
+<text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" fill="var(--white)" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="31">15</text>
+</svg><p class="g-name">Outside Authority</p><p class="g-w">Weight 20%</p><p class="g-d">Other sites vouching for you</p></div><div class="gauge"><svg class="ring" viewBox="0 0 104 104" width="104" height="104" role="img" aria-label="Reviews 80 out of 100">
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/>
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" class="arc-strong" stroke-width="10" stroke-linecap="round"
+ stroke-dasharray="233.7 292.2" transform="rotate(-90 52.0 52.0)"/>
+<text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" fill="var(--white)" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="31">80</text>
+</svg><p class="g-name">Reviews</p><p class="g-w">Weight 15%</p><p class="g-d">What clients say, and where</p></div><div class="gauge"><svg class="ring" viewBox="0 0 104 104" width="104" height="104" role="img" aria-label="Local Content 15 out of 100">
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/>
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" class="arc-opp" stroke-width="10" stroke-linecap="round"
+ stroke-dasharray="43.8 292.2" transform="rotate(-90 52.0 52.0)"/>
+<text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" fill="var(--white)" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="31">15</text>
+</svg><p class="g-name">Local Content</p><p class="g-w">Weight 15%</p><p class="g-d">Pages about your towns</p></div><div class="gauge"><svg class="ring" viewBox="0 0 104 104" width="104" height="104" role="img" aria-label="Personal Brand 52 out of 100">
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/>
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" class="arc-build" stroke-width="10" stroke-linecap="round"
+ stroke-dasharray="151.9 292.2" transform="rotate(-90 52.0 52.0)"/>
+<text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" fill="var(--white)" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="31">52</text>
+</svg><p class="g-name">Personal Brand</p><p class="g-w">Weight 10%</p><p class="g-d">One name, one clear lane</p></div><div class="gauge"><svg class="ring" viewBox="0 0 104 104" width="104" height="104" role="img" aria-label="Technical Foundation 45 out of 100">
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/>
+<circle cx="52.0" cy="52.0" r="46.5" fill="none" class="arc-build" stroke-width="10" stroke-linecap="round"
+ stroke-dasharray="131.5 292.2" transform="rotate(-90 52.0 52.0)"/>
+<text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" fill="var(--white)" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="31">45</text>
+</svg><p class="g-name">Technical Foundation</p><p class="g-w">Weight 10%</p><p class="g-d">Site, Google profile, matching info</p></div></div>
+<div class="key"><span><i class="dot d-strong"></i>Strong 70+</span><span><i class="dot d-build"></i>Building 45 to 69</span><span><i class="dot d-opp"></i>Opportunity under 45</span></div>
+<p class="bench"><b>Market context:</b> most agents in Summit County score under 30 today because this is still new ground for the industry. Agents actively investing in AI visibility typically score 45 to 65, and the ones who start now have real room to lead.</p>
+<footer class="page-foot"><span>Prepared for Lindsey Riley · Hudson, Stow &amp; Cuyahoga Falls, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p5">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>05</span></header>
+<p class="eyebrow">The Framework</p>
+<h2 class="page-title">The AI Visibility Pyramid</h2>
+<div class="divider"></div>
+
+<p class="lede">Consumers experience your business from the top down, starting with reviews. AI builds its understanding from the bottom up. Each layer supports the one above it.</p>
+<div class="pyramid"><div class="pyr-row"><div class="pyr-block pb0"><span>Reviews</span></div><div class="pyr-note"><p class="pn-d">What clients say about you, and on how many sites.</p><span class="chip chip-strong">110+, all five stars</span></div></div><div class="pyr-row"><div class="pyr-block pb1"><span>Personal Brand</span></div><div class="pyr-note"><p class="pn-d">One name, one lane, said the same way everywhere.</p><span class="chip chip-build">Great story, not yet in bio</span></div></div><div class="pyr-row"><div class="pyr-block pb2"><span>Outside Authority</span></div><div class="pyr-note"><p class="pn-d">Other trusted sites mentioning you: press, chamber, partners.</p><span class="chip chip-opp">Directory listings only</span></div></div><div class="pyr-row"><div class="pyr-block pb3"><span>Local Content</span></div><div class="pyr-note"><p class="pn-d">Pages you publish about your towns and their schools.</p><span class="chip chip-opp">Brokerage template so far</span></div></div><div class="pyr-row"><div class="pyr-block pb4"><span>Technical Foundation</span></div><div class="pyr-note"><p class="pn-d">Your website, Google Business Profile and matching contact info.</p><span class="chip chip-build">Google profile live, a few fixes</span></div></div></div>
+<div class="callout"><strong>Where to start:</strong> your top layer is already strong, and your clients wrote it for you. The quickest gains sit in the middle and bottom layers, where an afternoon of profile cleanup and a few local pages give AI something to connect all of those reviews to.</div>
+<footer class="page-foot"><span>Prepared for Lindsey Riley · Hudson, Stow &amp; Cuyahoga Falls, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p6">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>06</span></header>
+<p class="eyebrow">Online Presence Audit</p>
+<h2 class="page-title">Where AI Can Find You Today</h2>
+<div class="divider"></div>
+
+<div class="ch-grid"><div class="ch"><p class="ch-n">Agent website</p><p class="ch-s">lriley.cutlerhomes.com</p><span class="chip chip-build">Live · brokerage template</span></div><div class="ch"><p class="ch-n">Google Search</p><p class="ch-s">Name plus Cutler</p><span class="chip chip-strong">Cutler page and RateMyAgent first</span></div><div class="ch"><p class="ch-n">Google Maps</p><p class="ch-s">3653 Darrow Rd, Stow</p><span class="chip chip-strong">Found · 44 reviews</span></div><div class="ch"><p class="ch-n">Google Business Profile</p><p class="ch-s">Lindsey Riley - REALTOR - Cutler Real Estate</p><span class="chip chip-strong">Found · 5.0</span></div><div class="ch"><p class="ch-n">LinkedIn</p><p class="ch-s">No profile surfaced</p><span class="chip chip-opp">Not found in search</span></div><div class="ch"><p class="ch-n">Facebook</p><p class="ch-s">/LoveWhereYouLiveOhio</p><span class="chip chip-build">Found · two names</span></div><div class="ch"><p class="ch-n">Instagram</p><p class="ch-s">No profile surfaced</p><span class="chip chip-opp">Not found in search</span></div><div class="ch"><p class="ch-n">YouTube</p><p class="ch-s">No channel surfaced</p><span class="chip chip-opp">Open</span></div><div class="ch"><p class="ch-n">Brokerage website</p><p class="ch-s">cutlerhomes.com reviews</p><span class="chip chip-strong">Found · 49 reviews</span></div><div class="ch"><p class="ch-n">Homes.com</p><p class="ch-s">Agent profile</p><span class="chip chip-opp">Not found in search</span></div><div class="ch"><p class="ch-n">Zillow</p><p class="ch-s">Linked from your site</p><span class="chip chip-build">Link doesn't open a profile</span></div><div class="ch"><p class="ch-n">Realtor.com</p><p class="ch-s">Agent profile</p><span class="chip chip-opp">Not found in search</span></div><div class="ch"><p class="ch-n">RateMyAgent</p><p class="ch-s">69 reviews · 15 sales</p><span class="chip chip-strong">Found · Top 20% badge</span></div><div class="ch"><p class="ch-n">Birdeye, OhioBiz</p><p class="ch-s">Directory listings</p><span class="chip chip-build">Found · phone missing on one</span></div></div>
+<div class="two-col">
+ <div class="callout"><strong>What stands out:</strong> your RateMyAgent page and Google profile are both strong, and your Cutler site pulls about 20 of those reviews onto your own page. The gaps are the big consumer sites. The Zillow button on your site doesn't open your profile, and Homes.com, Realtor.com and LinkedIn didn't turn up at all. Claiming those four puts your name on pages AI reads every day.</div>
+ <div class="script"><p class="script-k">Copy and paste · One-line identity for every profile</p><p class="script-t">Lindsey Riley, REALTOR® · Cutler Real Estate, Stow/Cuyahoga Falls office · 3653 Darrow Rd, Suite 1, Stow, OH 44224 · (440) 666-7899 · lriley.cutlerhomes.com</p></div>
+</div>
+<footer class="page-foot"><span>Prepared for Lindsey Riley · Hudson, Stow &amp; Cuyahoga Falls, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p7">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>07</span></header>
+<p class="eyebrow">Review Analysis</p>
+<h2 class="page-title">Clients Keep Describing a Teacher</h2>
+<div class="divider"></div>
+
+<div class="plat-grid"><div class="plat"><p class="plat-n">Google</p><p class="plat-c">44 · 5.0★</p><p class="plat-d">Newest within the last six months</p><span class="chip chip-strong">Strong</span></div><div class="plat"><p class="plat-n">RateMyAgent</p><p class="plat-c">69 · 5.0★</p><p class="plat-d">Four new reviews in the last month</p><span class="chip chip-strong">Strong</span></div><div class="plat"><p class="plat-n">Cutler website</p><p class="plat-c">49</p><p class="plat-d">Brokerage review page</p><span class="chip chip-strong">Strong</span></div><div class="plat"><p class="plat-n">Zillow, Homes.com</p><p class="plat-c">Not visible</p><p class="plat-d">No reviews surfaced in the audit</p><span class="chip chip-opp">Opportunity</span></div></div>
+<div class="two-col">
+ <div><p class="mini-h">How your reviews read to AI</p>
+ <div class="meter"><div class="meter-top"><span>Quantity</span><span class="meter-v">110+ across three sites</span></div><div class="bar"><i class="fill-strong" style="width:75%"></i></div></div><div class="meter"><div class="meter-top"><span>Quality</span><span class="meter-v">Five stars, detailed and personal</span></div><div class="bar"><i class="fill-strong" style="width:95%"></i></div></div><div class="meter"><div class="meter-top"><span>Recency</span><span class="meter-v">Four new RateMyAgent reviews in November</span></div><div class="bar"><i class="fill-strong" style="width:90%"></i></div></div><div class="meter"><div class="meter-top"><span>Consistency</span><span class="meter-v">Strong on three sites, quiet on Zillow</span></div><div class="bar"><i class="fill-build" style="width:45%"></i></div></div>
+ <p class="note">Recent reviews describe a couple's first home on Avondale Drive in Akron, a seller who had lived in her home for 43 years and got the highest appraisal, and a family who sold a mother's house from out of town. One reviewer titled theirs "heart of a teacher." The Google reviews are just as warm, though none name a town.</p></div>
+ <div class="stack"><div class="callout"><strong>The opportunity here:</strong> AI connects reviews to places when the reviewer names one. Asking each client to mention the town and whether it was a first home ties your name to "first-time buyer in Stow" or "selling in Hudson." Replying to every Google review, which the audit didn't find yet, shows readers and AI an engaged agent.</div>
+ <div class="script"><p class="script-k">Copy and paste · Post-closing review request</p><p class="script-t">Congratulations again on your new home! If you have two minutes, a Google review would mean a lot to me: [your Google review link]. It helps most when you mention the town and whether this was your first home, so other families in Hudson, Stow and Cuyahoga Falls can find me. Thank you for trusting me with this.</p></div></div>
+</div>
+<footer class="page-foot"><span>Prepared for Lindsey Riley · Hudson, Stow &amp; Cuyahoga Falls, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p8">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>08</span></header>
+<p class="eyebrow">Brand Consistency</p>
+<h2 class="page-title">Does AI See One Lindsey Riley?</h2>
+<div class="divider"></div>
+
+<div class="q-grid">
+ <div class="q"><p class="q-q">Who is she?</p><p class="q-a">A Cutler REALTOR® and former middle school teacher who has invested in real estate for 10 years</p><span class="chip chip-build">Clear on RateMyAgent</span></div>
+ <div class="q"><p class="q-q">Where does she serve?</p><p class="q-a">Lives in Hudson, works from Stow, sells from Medina to Northfield</p><span class="chip chip-build">Varies by site</span></div>
+ <div class="q"><p class="q-q">What is she known for?</p><p class="q-a">Walking first-time buyers and sellers through every step</p><span class="chip chip-build">In reviews, not bio</span></div>
+</div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Element</th><th>What AI finds</th><th>Status</th></tr></thead><tbody><tr><td>Name</td><td>Lindsey Riley on every profile</td><td><span class="chip chip-strong">Consistent</span></td></tr><tr><td>Office</td><td>Cutler Real Estate | Stow/Cuyahoga Falls</td><td><span class="chip chip-strong">Consistent</span></td></tr><tr><td>Phone</td><td>(440) 666-7899 on Cutler and RateMyAgent, not shown on Birdeye</td><td><span class="chip chip-build">Mostly</span></td></tr><tr><td>Address</td><td>3653 Darrow Rd, Suite 1, Stow</td><td><span class="chip chip-strong">Consistent</span></td></tr><tr><td>Facebook</td><td>Web address says Love Where You Live Ohio, page says Lindsey Riley- Cutler Real Estate</td><td><span class="chip chip-build">Two names</span></td></tr><tr><td>Designations</td><td>About 33 listed on your Cutler site, including commercial ones like CCIM and SIOR</td><td><span class="chip chip-opp">Confirm list</span></td></tr><tr><td>Similar names</td><td>CENTURY 21 Carolyn Riley Realty shows up in Akron searches for Riley</td><td><span class="chip chip-build">Use full name</span></td></tr><tr><td>Messaging</td><td>Teacher, counselor and investor story appears only in a Q&amp;A</td><td><span class="chip chip-build">Lead with it</span></td></tr></tbody></table></div>
+<div class="two-col">
+ <div class="callout"><strong>The quick fix:</strong> use the bio on the right everywhere, so the story your clients tell is the first thing AI reads. While you're in the Cutler site, ask the office to trim the designation list to the ones you hold, since AI uses designations to decide what kind of agent you are.</div>
+ <div class="script"><p class="script-k">Copy and paste · Short bio to use everywhere</p><p class="script-t">Lindsey Riley is a REALTOR® with Cutler Real Estate in Stow, Ohio. A former middle school teacher and college and career counselor, she helps first-time buyers and sellers in Hudson, Stow, Cuyahoga Falls and Akron understand every step before they sign. She and her husband have also run a real estate investment company for more than 10 years, so investors get an agent who invests too.</p></div>
+</div>
+<footer class="page-foot"><span>Prepared for Lindsey Riley · Hudson, Stow &amp; Cuyahoga Falls, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p9">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>09</span></header>
+<p class="eyebrow">Local Authority</p>
+<h2 class="page-title">Three Towns, Plenty of Open Questions</h2>
+<div class="divider"></div>
+
+<div class="stat-row">
+ <div class="stat"><p class="stat-n">$559K</p><p class="stat-l">Hudson typical value</p></div>
+ <div class="stat"><p class="stat-n">$289K</p><p class="stat-l">Stow typical value</p></div>
+ <div class="stat"><p class="stat-n">$218K</p><p class="stat-l">Cuyahoga Falls typical value</p></div>
+ <div class="stat"><p class="stat-n">7</p><p class="stat-l">days to pending, Stow</p></div>
+</div>
+<p class="tiny">Zillow Home Value Index for Hudson (August 2026) and Stow (September 2026), Trulia for Cuyahoga Falls (September 2026).</p>
+<p class="mini-h">Published local authority today</p>
+<div class="la-grid"><div class="la"><span class="chip chip-opp">Open</span><span>Neighborhood guides</span></div><div class="la"><span class="chip chip-opp">Empty template</span><span>Community pages</span></div><div class="la"><span class="chip chip-build">Template page</span><span>Market updates</span></div><div class="la"><span class="chip chip-opp">Open</span><span>Local videos</span></div><div class="la"><span class="chip chip-opp">Open</span><span>School district content</span></div><div class="la"><span class="chip chip-build">Cutler guide</span><span>Buyer education</span></div><div class="la"><span class="chip chip-build">Cutler guide</span><span>Seller education</span></div><div class="la"><span class="chip chip-opp">Not online yet</span><span>Community involvement</span></div><div class="la"><span class="chip chip-build">Brokerage blog</span><span>Lifestyle content</span></div></div>
+<div class="callout"><strong>How this improves visibility:</strong> your average sale of about $285,000 sits right where Stow and Cuyahoga Falls first-time buyers shop. When someone asks what $275,000 buys in Stow, or how to compete when homes go pending in a week, AI quotes whoever wrote the clearest local answer. Today that answer comes from Zillow and Redfin data pages, and a guide written the way you'd teach it gives AI a reason to name you instead.</div>
+<footer class="page-foot"><span>Prepared for Lindsey Riley · Hudson, Stow &amp; Cuyahoga Falls, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p10">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>10</span></header>
+<p class="eyebrow">AI Search Simulation</p>
+<h2 class="page-title">What Happens When Consumers Ask</h2>
+<div class="divider"></div>
+
+<div class="tbl-wrap"><table class="tbl sim"><thead><tr><th>What a consumer asks</th><th>Lindsey</th><th>What shows up</th></tr></thead><tbody><tr class="grp"><td colspan="3">Discovery · someone who doesn't know you yet</td></tr><tr><td>Best Realtor in Hudson, Ohio</td><td><span class="chip chip-opp">Not yet</span></td><td>Howard Hanna's Hudson agents, RateMyAgent's Hudson list and Ramsey</td></tr><tr><td>Best real estate agent in Stow, Ohio</td><td><span class="chip chip-opp">Not yet</span></td><td>HomeLight, Agent Pronto, Birdeye's Stow list and other agents' Google profiles</td></tr><tr><td>Best Realtor in Cuyahoga Falls</td><td><span class="chip chip-build">Mentioned</span></td><td>Ramsey and HomeLight lead, your Hayes Ave review sits on RateMyAgent's 44221 page</td></tr><tr><td>Best Realtor for first-time buyers in Akron</td><td><span class="chip chip-strong">Named</span></td><td>RateMyAgent's 44313 page, with first-home reviews from Avondale Dr and Stabler Rd</td></tr><tr><td>Realtor for first-time buyers in Stow, Cuyahoga Falls or Hudson</td><td><span class="chip chip-opp">Not yet</span></td><td>Howard Hanna agent pages listing First Time Buyers as a specialty</td></tr><tr><td>Who should I use to sell my home in Hudson?</td><td><span class="chip chip-opp">Not yet</span></td><td>Bankrate, HomeLight and Agent Pronto guides</td></tr><tr><td>Realtor who works with investors near Akron</td><td><span class="chip chip-opp">Not yet</span></td><td>BiggerPockets' investor-agent directory and forum threads</td></tr><tr class="grp"><td colspan="3">Branded · someone who already has your name</td></tr><tr><td>Lindsey Riley Realtor reviews</td><td><span class="chip chip-strong">Named</span></td><td>RateMyAgent, Birdeye's copy of your Google reviews, Cutler's review page</td></tr><tr><td>Lindsey Riley Cutler Real Estate Stow</td><td><span class="chip chip-strong">Named</span></td><td>Your Cutler agent site and RateMyAgent</td></tr><tr><td>Lindsey Riley Realtor Hudson, Ohio</td><td><span class="chip chip-build">Mentioned</span></td><td>Your RateMyAgent bio and Facebook page, after Hudson agents from other brokerages</td></tr><tr><td>Lindsey Riley Realtor Akron</td><td><span class="chip chip-build">Mentioned</span></td><td>Your RateMyAgent pages, mixed with CENTURY 21 Carolyn Riley Realty results</td></tr></tbody></table></div>
+<div class="sim-foot"><p><b>Discovery:</b> named in 1 of 7, mentioned in 1. <b>Branded:</b> named in 2 of 4, mentioned in 2.</p><p class="tiny">All 11 queries in the audit bank, run December 7, 2026 through the web sources AI tools draw from. Results are directional and change month to month.</p></div>
+<div class="callout"><strong>The biggest opening:</strong> the one discovery answer that names you came from two first-home reviews on a zip-code page. More reviews and pages naming Hudson, Stow and Cuyahoga Falls are how the "Not yet" rows turn into "Named."</div>
+<footer class="page-foot"><span>Prepared for Lindsey Riley · Hudson, Stow &amp; Cuyahoga Falls, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p11">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>11</span></header>
+<p class="eyebrow">Search Presence</p>
+<h2 class="page-title">Where Your Name Travels Online</h2>
+<div class="divider"></div>
+
+<div class="two-col wide-left">
+ <div><div class="meter"><div class="meter-top"><span>Google Search</span><span class="meter-v">Cutler page and RateMyAgent on page one</span></div><div class="bar"><i class="fill-strong" style="width:80%"></i></div></div><div class="meter"><div class="meter-top"><span>Google Maps</span><span class="meter-v">Pin on Darrow Rd, 44 reviews</span></div><div class="bar"><i class="fill-strong" style="width:72%"></i></div></div><div class="meter"><div class="meter-top"><span>AI results</span><span class="meter-v">Named once, for first-time buyers in Akron</span></div><div class="bar"><i class="fill-opp" style="width:25%"></i></div></div><div class="meter"><div class="meter-top"><span>Brokerage website</span><span class="meter-v">Agent site plus 49 reviews on cutlerhomes.com</span></div><div class="bar"><i class="fill-strong" style="width:75%"></i></div></div><div class="meter"><div class="meter-top"><span>Directory listings</span><span class="meter-v">RateMyAgent, Birdeye, OhioBiz</span></div><div class="bar"><i class="fill-build" style="width:45%"></i></div></div><div class="meter"><div class="meter-top"><span>Third-party mentions</span><span class="meter-v">None found</span></div><div class="bar"><i class="fill-opp" style="width:10%"></i></div></div><div class="meter"><div class="meter-top"><span>Local news</span><span class="meter-v">None found</span></div><div class="bar"><i class="fill-opp" style="width:5%"></i></div></div><div class="meter"><div class="meter-top"><span>Industry websites</span><span class="meter-v">RateMyAgent Top 20% badge</span></div><div class="bar"><i class="fill-opp" style="width:30%"></i></div></div></div>
+ <div class="stack">
+  <div class="callout"><strong>Why third-party mentions matter:</strong> AI trusts what other sites say about you more than what you say about yourself. A former teacher who now helps first-time buyers, and who has invested in rentals for a decade, is a story local groups and partner sites like to share, and right now the web has none of it.</div>
+  <div class="mini-card"><p class="mini-h">Three places to earn a mention</p><ul class="arrows">
+   <li>Cutler's "Cutler Real Estate Loves Local" blog: a Hudson feature with your name on it</li>
+   <li>Hudson Chamber of Commerce: a member listing that links to your Cutler page</li>
+   <li>BiggerPockets: an agent profile built on your 10 years as an investor</li></ul></div>
+ </div>
+</div>
+<footer class="page-foot"><span>Prepared for Lindsey Riley · Hudson, Stow &amp; Cuyahoga Falls, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p12">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>12</span></header>
+<p class="eyebrow">Local Content Evaluation</p>
+<h2 class="page-title">Three Pages That Would Change the Answer</h2>
+<div class="divider"></div>
+
+<div class="la-grid ten"><div class="la"><span class="chip chip-opp">Open</span><span>Market updates</span></div><div class="la"><span class="chip chip-opp">Open</span><span>Neighborhood spotlights</span></div><div class="la"><span class="chip chip-opp">Open</span><span>Community events</span></div><div class="la"><span class="chip chip-opp">Open</span><span>School information</span></div><div class="la"><span class="chip chip-build">Brokerage blog</span><span>Local businesses</span></div><div class="la"><span class="chip chip-build">Cutler guide</span><span>Buying tips</span></div><div class="la"><span class="chip chip-build">Cutler guide</span><span>Selling tips</span></div><div class="la"><span class="chip chip-opp">Open</span><span>FAQs</span></div><div class="la"><span class="chip chip-build">Relocation page</span><span>Moving advice</span></div><div class="la"><span class="chip chip-opp">Open</span><span>Home maintenance</span></div></div>
+<div class="starter">
+ <div class="st"><span class="st-n">1</span><p class="st-t">Buying Your First Home in Stow and Cuyahoga Falls</p><p class="st-d">What $250,000 to $300,000 buys, why homes go pending in about a week, and each step explained the way you'd teach it.</p></div>
+ <div class="st"><span class="st-n">2</span><p class="st-t">Living in Hudson: A Local's Guide</p><p class="st-d">The Clocktower Green, the Saturday farmers market, Wild Roots Flea Market and why you chose Hudson. Your "Stars Hollow" line already writes the opening.</p></div>
+ <div class="st"><span class="st-n">3</span><p class="st-t">Buying Your First Rental in Summit County</p><p class="st-d">What 10 years with Stewardship Properties taught you about duplexes, numbers and tenants, written for a first-time investor.</p></div>
+</div>
+<p class="mini-h">A content calendar Hudson already hands you</p>
+<div class="cal-row"><div class="cal"><p class="cal-d">June to October</p><p class="cal-t">Hudson Farmers Market</p><p class="cal-p">Saturdays, Clocktower Green</p></div><div class="cal"><p class="cal-d">Memorial Day to August</p><p class="cal-t">Bandstand Concerts</p><p class="cal-p">Gazebo Green</p></div><div class="cal"><p class="cal-d">Summer</p><p class="cal-t">Movies on the Green</p><p class="cal-p">Downtown Hudson</p></div><div class="cal"><p class="cal-d">Monthly</p><p class="cal-t">Wild Roots Flea Market</p><p class="cal-p">Hudson</p></div></div>
+<p class="note">Your Cutler site has a Communities section and a Northeast Ohio blog category already built, so these pages have a home on day one. One helpful local page every two weeks builds more trust than ten written in one weekend.</p>
+<footer class="page-foot"><span>Prepared for Lindsey Riley · Hudson, Stow &amp; Cuyahoga Falls, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p13">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>13</span></header>
+<p class="eyebrow">Google Business Profile</p>
+<h2 class="page-title">Your Strongest Asset, Ready for a Tune-Up</h2>
+<div class="divider"></div>
+
+<div class="gbp-top"><div class="gbp-badge"><p class="gbp-r">5.0</p><p class="gbp-s">★★★★★</p><p class="gbp-c">44 Google reviews</p></div>
+<p class="lede">Your Google profile is the record AI checks first for "near me" questions, and 44 five-star reviews put you ahead of most agents in Stow. A few small updates help Google connect that profile to Hudson, Cuyahoga Falls and first-time buyers.</p></div>
+<div class="gb-grid"><div class="gb"><span class="chip chip-strong">Done</span><div><p class="gb-n">Profile exists</p><p class="gb-d">Lindsey Riley - REALTOR - Cutler Real Estate</p></div></div><div class="gb"><span class="chip chip-strong">Done</span><div><p class="gb-n">Verification</p><p class="gb-d">Live on Maps at 3653 Darrow Rd</p></div></div><div class="gb"><span class="chip chip-build">Refine</span><div><p class="gb-n">Business description</p><p class="gb-d">Paste the description below</p></div></div><div class="gb"><span class="chip chip-build">Refine</span><div><p class="gb-n">Phone number</p><p class="gb-d">Make sure (440) 666-7899 is showing</p></div></div><div class="gb"><span class="chip chip-build">Refine</span><div><p class="gb-n">Photos</p><p class="gb-d">Clocktower Green, Front Street, sold homes, headshot</p></div></div><div class="gb"><span class="chip chip-build">Refine</span><div><p class="gb-n">Google Posts</p><p class="gb-d">One a week, starting with your first guide</p></div></div><div class="gb"><span class="chip chip-strong">Done</span><div><p class="gb-n">Reviews</p><p class="gb-d">44 at 5.0, now reply to each one</p></div></div><div class="gb"><span class="chip chip-build">Refine</span><div><p class="gb-n">Service areas</p><p class="gb-d">Hudson, Stow, Cuyahoga Falls, Munroe Falls, Akron, Fairlawn</p></div></div><div class="gb"><span class="chip chip-build">Refine</span><div><p class="gb-n">Questions and answers</p><p class="gb-d">Answer first-time buyer questions in posts</p></div></div></div>
+<div class="script"><p class="script-k">Copy and paste · Business description</p><p class="script-t">Lindsey Riley is a REALTOR® with Cutler Real Estate's Stow/Cuyahoga Falls office, helping buyers, sellers and investors in Hudson, Stow, Cuyahoga Falls, Munroe Falls, Akron and Fairlawn. A former teacher and college and career counselor, Lindsey walks first-time buyers and sellers through every step, and she and her husband have invested in real estate for more than 10 years.</p></div>
+<p class="tiny">Phone, category and service-area items reflect what's visible publicly through directory copies of the profile. Check the profile's dashboard for current settings before changing anything.</p>
+<footer class="page-foot"><span>Prepared for Lindsey Riley · Hudson, Stow &amp; Cuyahoga Falls, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p14">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>14</span></header>
+<p class="eyebrow">Social Presence</p>
+<h2 class="page-title">One Page Today, Room to Teach on Every Channel</h2>
+<div class="divider"></div>
+
+<div class="plat-grid"><div class="plat"><p class="plat-n">Facebook</p><p class="plat-c">Found</p><p class="plat-d">/LoveWhereYouLiveOhio</p><span class="chip chip-build">Match the page name</span></div><div class="plat"><p class="plat-n">LinkedIn</p><p class="plat-c">Not found</p><p class="plat-d">No profile surfaced</p><span class="chip chip-opp">Create or update</span></div><div class="plat"><p class="plat-n">Instagram</p><p class="plat-c">Not found</p><p class="plat-d">No profile surfaced</p><span class="chip chip-opp">Open</span></div><div class="plat"><p class="plat-n">YouTube</p><p class="plat-c">Not found</p><p class="plat-d">No channel surfaced</p><span class="chip chip-opp">Open</span></div></div>
+<div class="two-col">
+ <div><div class="meter"><div class="meter-top"><span>Posting consistency</span><span class="meter-v"></span></div><div class="bar"><i class="fill-opp" style="width:25%"></i></div></div><div class="meter"><div class="meter-top"><span>Professional branding</span><span class="meter-v"></span></div><div class="bar"><i class="fill-build" style="width:50%"></i></div></div><div class="meter"><div class="meter-top"><span>Consumer education</span><span class="meter-v"></span></div><div class="bar"><i class="fill-opp" style="width:20%"></i></div></div><div class="meter"><div class="meter-top"><span>Local relevance</span><span class="meter-v"></span></div><div class="bar"><i class="fill-opp" style="width:30%"></i></div></div><div class="meter"><div class="meter-top"><span>Overall effectiveness</span><span class="meter-v"></span></div><div class="bar"><i class="fill-opp" style="width:25%"></i></div></div><p class="tiny">Based on what's publicly visible to search tools. Private posts and personal accounts aren't readable from outside, so these are estimates.</p>
+ <div class="callout" style="margin-top:12px"><strong>One easy change:</strong> your Facebook page already describes "a Realtor in Hudson, Ohio serving buyers and sellers in Northeast Ohio," which is a great line. Making the page name and web address say Lindsey Riley, and adding a LinkedIn profile with the same short bio, gives AI two more pages that match word for word.</div></div>
+ <div class="mini-card"><p class="mini-h">A simple monthly rhythm</p><ul class="arrows">
+  <li><b>Week 1:</b> share your newest local guide on Facebook and LinkedIn</li>
+  <li><b>Week 2:</b> a 60-second first-time buyer tip filmed on the Clocktower Green or Front Street</li>
+  <li><b>Week 3:</b> a client story with the town named (with the client's permission)</li>
+  <li><b>Week 4:</b> one Stow, Cuyahoga Falls or Hudson market number, in your own words</li></ul>
+  <p class="note">You've said hosting is your favorite thing to do. A small first-time buyer night, run the way you'd host friends at home, would give you a month of posts and photos.</p></div>
+</div>
+<footer class="page-foot"><span>Prepared for Lindsey Riley · Hudson, Stow &amp; Cuyahoga Falls, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p15">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>15</span></header>
+<p class="eyebrow">Your Community Footprint</p>
+<h2 class="page-title">A Hudson Local, Ready to Show It Online</h2>
+<div class="divider"></div>
+
+<div class="fp-top"><div class="fp-score"><svg class="ring" viewBox="0 0 130 130" width="130" height="130" role="img" aria-label="Community Footprint 32 out of 100">
+<circle cx="65.0" cy="65.0" r="58.5" fill="none" stroke="var(--light-gray)" stroke-width="12"/>
+<circle cx="65.0" cy="65.0" r="58.5" fill="none" class="arc-opp" stroke-width="12" stroke-linecap="round"
+ stroke-dasharray="117.6 367.6" transform="rotate(-90 65.0 65.0)"/>
+<text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" fill="var(--navy)" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="39">32</text>
+</svg><p class="band-label">Emerging</p><p class="tiny">Community Footprint Score</p></div>
+<div class="fp-bars"><div class="meter"><div class="meter-top"><span>Sales history online</span><span class="meter-v">75</span></div><div class="bar"><i class="fill-strong" style="width:75%"></i></div></div><div class="meter"><div class="meter-top"><span>Client stories online</span><span class="meter-v">90</span></div><div class="bar"><i class="fill-strong" style="width:90%"></i></div></div><div class="meter"><div class="meter-top"><span>Neighborhood content</span><span class="meter-v">10</span></div><div class="bar"><i class="fill-opp" style="width:10%"></i></div></div><div class="meter"><div class="meter-top"><span>School district know-how published</span><span class="meter-v">10</span></div><div class="bar"><i class="fill-opp" style="width:10%"></i></div></div><div class="meter"><div class="meter-top"><span>Chamber and local groups online</span><span class="meter-v">10</span></div><div class="bar"><i class="fill-opp" style="width:10%"></i></div></div><div class="meter"><div class="meter-top"><span>Media and partner mentions</span><span class="meter-v">10</span></div><div class="bar"><i class="fill-opp" style="width:10%"></i></div></div></div></div>
+<div class="flow"><div class="fl">Community Involvement</div><div class="fl">Local Content</div><div class="fl">Search Visibility</div><div class="fl">AI Understanding</div><div class="fl">Consumer Trust</div></div>
+<div class="pl-grid"><div class="pl"><p class="pl-k">Schools</p><p class="pl-v">Hudson City · Stow-Munroe Falls · Cuyahoga Falls City · Woodridge Local</p></div><div class="pl"><p class="pl-k">Parks</p><p class="pl-v">Cuyahoga Valley National Park · Gorge Metro Park · Silver Springs Park · Hudson Springs Park</p></div><div class="pl"><p class="pl-k">Events</p><p class="pl-v">Hudson Farmers Market · Bandstand Concerts · Movies on the Green · Wild Roots Flea Market</p></div><div class="pl"><p class="pl-k">Places</p><p class="pl-v">Clocktower Green and First &amp; Main · Front Street, Cuyahoga Falls · Blossom Music Center</p></div><div class="pl"><p class="pl-k">Organizations</p><p class="pl-v">Hudson Chamber of Commerce · Rotary Club of Hudson Clocktower · Leadership Hudson · Hudson League for Service</p></div><div class="pl"><p class="pl-k">Employers</p><p class="pl-v">Akron Children's · Summa Health · Cleveland Clinic Akron General · Goodyear · University of Akron · Kent State</p></div></div>
+<div class="script"><p class="script-k">Copy and paste · Note to Cutler's marketing team</p><p class="script-t">Hi [Name], I'd love to be part of an upcoming "Cutler Real Estate Loves Local" post. I live in Hudson and could feature the Saturday farmers market on the Clocktower Green or Wild Roots Flea Market, with a short note for first-time buyers looking in Hudson, Stow and Cuyahoga Falls. I'm happy to send photos and copy.</p></div>
+<footer class="page-foot"><span>Prepared for Lindsey Riley · Hudson, Stow &amp; Cuyahoga Falls, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page dark" id="p16">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>16</span></header>
+<p class="eyebrow">Three Biggest Opportunities</p>
+<h2 class="page-title">The Moves That Change the Answer</h2>
+<div class="divider"></div>
+<div class="moves"><div class="move"><p class="move-rank">1</p><p class="move-title">Put Your Story in Every Bio</p><p class="move-body">Use the teacher, counselor and investor bio on Google, RateMyAgent, Cutler, Facebook and a new LinkedIn profile, then publish the first-time buyer guide for Stow and Cuyahoga Falls.</p>
+<p class="move-why"><b>Why it matters:</b> AI already named you once for first-time buyers. Your own words saying it makes that answer repeatable.</p>
+<div class="move-meta"><div><p class="mm-k">Impact</p><p class="mm-v">High</p></div><div><p class="mm-k">Difficulty</p><p class="mm-v">Easy</p></div><div class="mm-wide"><p class="mm-k">Time</p><p class="mm-v">3 to 4 hours</p></div></div></div><div class="move"><p class="move-rank">2</p><p class="move-title">Become Hudson's Answer</p><p class="move-body">Publish "Living in Hudson," add Hudson to your Google service areas, and earn a Hudson Chamber listing or Cutler Loves Local feature.</p>
+<p class="move-why"><b>Why it matters:</b> You live in Hudson, and Hudson questions go to other agents today. A local guide plus one outside mention changes that.</p>
+<div class="move-meta"><div><p class="mm-k">Impact</p><p class="mm-v">High</p></div><div><p class="mm-k">Difficulty</p><p class="mm-v">Moderate</p></div><div class="mm-wide"><p class="mm-k">Time</p><p class="mm-v">About 2 hours per page</p></div></div></div><div class="move"><p class="move-rank">3</p><p class="move-title">Tell the Investor Story</p><p class="move-body">Write the first-rental guide from your Stewardship Properties experience and build a BiggerPockets agent profile.</p>
+<p class="move-why"><b>Why it matters:</b> Investor questions near Akron go to BiggerPockets today. Ten years as an investor is an answer most agents can't give.</p>
+<div class="move-meta"><div><p class="mm-k">Impact</p><p class="mm-v">Medium to High</p></div><div><p class="mm-k">Difficulty</p><p class="mm-v">Moderate</p></div><div class="mm-wide"><p class="mm-k">Time</p><p class="mm-v">3 to 5 hours over a month</p></div></div></div></div>
+<footer class="page-foot"><span>Prepared for Lindsey Riley · Hudson, Stow &amp; Cuyahoga Falls, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p17">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>17</span></header>
+<p class="eyebrow">90-Day Action Plan</p>
+<h2 class="page-title">One Month at a Time</h2>
+<div class="divider"></div>
+
+<div class="timeline"><span class="tl-dot"></span><span class="tl-line"></span><span class="tl-dot"></span><span class="tl-line"></span><span class="tl-dot"></span></div>
+<div class="phases"><div class="phase"><p class="phase-l">Month One</p><p class="phase-t">Quick Wins</p><ul class="phase-i"><li>Paste the new bio and one-line identity on every profile</li><li>Ask Cutler to trim the designation list on your site</li><li>Fix the Zillow link and claim Homes.com and Realtor.com</li><li>Add service areas and a description to your Google profile</li><li>Reply to every Google review</li></ul></div><div class="phase"><p class="phase-l">Month Two</p><p class="phase-t">Authority Building</p><ul class="phase-i"><li>Publish the first-time buyer guide for Stow and Cuyahoga Falls</li><li>Publish "Living in Hudson"</li><li>Pitch a Cutler Loves Local feature</li><li>Join or update your Hudson Chamber listing</li><li>Create a LinkedIn profile with the same bio</li></ul></div><div class="phase"><p class="phase-l">Month Three</p><p class="phase-t">Content Consistency</p><ul class="phase-i"><li>Publish the first-rental guide for investors</li><li>Start a monthly Stow, Falls and Hudson market note</li><li>Build a BiggerPockets agent profile</li><li>Post one Google update a week</li><li>Re-run this audit and compare the trend</li></ul></div></div>
+<div class="callout"><strong>Keep score:</strong> add "Where did you first hear about me?" to every new client conversation. With 15 or more sales a year, three months of answers will show which pages and profiles are bringing people in.</div>
+<footer class="page-foot"><span>Prepared for Lindsey Riley · Hudson, Stow &amp; Cuyahoga Falls, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p18">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>18</span></header>
+<p class="eyebrow">AI Visibility Roadmap</p>
+<h2 class="page-title">From Five-Star Reviews to First Recommendation</h2>
+<div class="divider"></div>
+
+<div class="roadmap"><div class="rm here"><span class="rm-n">1</span><span class="rm-t">Current Visibility</span><span class="rm-you">You are here · 34</span></div><div class="rm"><span class="rm-n">2</span><span class="rm-t">Better Google Presence</span></div><div class="rm"><span class="rm-n">3</span><span class="rm-t">More Local Authority</span></div><div class="rm"><span class="rm-n">4</span><span class="rm-t">More Helpful Content</span></div><div class="rm"><span class="rm-n">5</span><span class="rm-t">Stronger AI Understanding</span></div><div class="rm"><span class="rm-n">6</span><span class="rm-t">Greater Consumer Trust</span></div><div class="rm"><span class="rm-n">7</span><span class="rm-t">More Conversations</span></div></div>
+<p class="lede center">Each step builds on the one before it. Your reviews already carry you further than most agents in Summit County, and the first two steps are almost entirely within your control this month.</p>
+<footer class="page-foot"><span>Prepared for Lindsey Riley · Hudson, Stow &amp; Cuyahoga Falls, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="page" id="p19">
+<header class="page-head"><span>AI Visibility Index · Realtor Edition</span><span>19</span></header>
+<p class="eyebrow">Additional Resources</p>
+<h2 class="page-title">Optional Next Steps</h2>
+<div class="divider"></div>
+
+<p class="lede">These guides from the Business Growth Library go deeper on each recommendation, whenever you're ready.</p>
+<div class="res-grid"><a class="res" href="https://bsnyder614.github.io/Reports/business-growth-library/google-business-profile/" target="_blank" rel="noopener"><p class="res-t">Google Visibility Blueprint</p><p class="res-d">Getting the most from a Google Business Profile that AI and consumers trust.</p><span class="res-go">Open resource →</span></a><a class="res" href="https://bsnyder614.github.io/Reports/business-growth-library/local-authority-blueprint/" target="_blank" rel="noopener"><p class="res-t">Local Authority Blueprint</p><p class="res-d">Turning neighborhood and market knowledge into published local pages.</p><span class="res-go">Open resource →</span></a><a class="res" href="https://bsnyder614.github.io/Reports/business-growth-library/hometown-podcast-playbook/" target="_blank" rel="noopener"><p class="res-t">Hometown Podcast Playbook</p><p class="res-d">Community conversations that earn outside mentions and local trust.</p><span class="res-go">Open resource →</span></a><a class="res" href="https://bsnyder614.github.io/Reports/business-growth-library/closing-table-review-playbook/" target="_blank" rel="noopener"><p class="res-t">Closing Table Review Playbook</p><p class="res-d">A repeatable way to turn every closing into a review that names the town and the agent.</p><span class="res-go">Open resource →</span></a></div>
+<div class="gloss"><div><p class="gl-t">Discovery search</p><p class="gl-d">Searching for a type of help, not a name, like "best Realtor near me."</p></div><div><p class="gl-t">Branded search</p><p class="gl-d">Searching for a Realtor by name.</p></div><div><p class="gl-t">NAP consistency</p><p class="gl-d">Name, address and phone matching exactly on every site.</p></div><div><p class="gl-t">Fragmented identity</p><p class="gl-d">When one agent shows up under several names, like a Facebook page with two different titles.</p></div></div>
+<p class="tiny">General guidance, not legal advice. Confirm review, advertising and designation rules with your broker, and keep Fair Housing and Ohio license display rules in mind for anything you publish, especially school content.</p>
+<footer class="page-foot"><span>Prepared for Lindsey Riley · Hudson, Stow &amp; Cuyahoga Falls, Ohio</span><span>Business Growth Library</span></footer>
+</section>
+<section class="back" id="p20">
+<h2>Clients Call Her a Teacher.<br><span>Let's Help AI Say It Too.</span></h2>
+<p>Lindsey's clients have written more than 110 five-star reviews, and the same words keep coming back: patient, thorough, explained every step. Putting that story where AI can read it takes a short list of practical changes, and it's a conversation worth continuing whenever you're ready.</p>
+<div class="cover-divider"></div>
+<p class="cover-branding">Brian Snyder</p>
+<p class="back-l">Building Better Businesses. Building Better Lives.</p>
+<p class="back-c">614-306-3051 · bsnyder@uhm.com</p>
+</section>
+</main></body></html>
